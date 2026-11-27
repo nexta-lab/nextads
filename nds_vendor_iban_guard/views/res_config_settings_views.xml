@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_nds_iban_guard" model="ir.ui.view">
+        <field name="name">res.config.settings.form.nds.iban.guard</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='account_vendor_bills']" position="after">
+                <block title="Antifraude de IBAN" id="nds_iban_guard">
+                    <setting string="Comprobar el IBAN de las facturas de proveedor"
+                             help="Lee el IBAN del PDF de cada factura y lo compara con las cuentas de confianza del proveedor.">
+                        <field name="nds_iban_guard_active"/>
+                    </setting>
+                    <setting string="Bloquear validación y pago con alerta"
+                             help="Mientras haya alerta de IBAN no se puede validar la factura ni registrar su pago."
+                             invisible="not nds_iban_guard_active">
+                        <field name="nds_iban_guard_block"/>
+                    </setting>
+                    <setting string="Responsable de verificar IBAN"
+                             help="Recibe la actividad para llamar al proveedor cuando salta una alerta."
+                             invisible="not nds_iban_guard_active">
+                        <field name="nds_iban_guard_user_id"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

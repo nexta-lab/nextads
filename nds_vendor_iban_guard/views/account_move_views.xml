@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_move_form_nds_iban_guard" model="ir.ui.view">
+        <field name="name">account.move.form.nds.iban.guard</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_post'][1]" position="before">
+                <button name="action_nds_iban_verify" type="object" string="Verificar IBAN"
+                        class="btn-danger" groups="account.group_validate_bank_account"
+                        invisible="nds_iban_state not in ('unknown', 'other_partner', 'untrusted')"/>
+                <button name="action_nds_iban_check" type="object" string="Comprobar IBAN"
+                        invisible="move_type not in ('in_invoice', 'in_refund', 'in_receipt') or state != 'draft'"/>
+            </xpath>
+            <xpath expr="//header" position="after">
+                <div class="alert alert-danger mb-0" role="alert"
+                     invisible="nds_iban_state not in ('unknown', 'other_partner', 'untrusted')">
+                    <p class="mb-1"><strong>Alerta antifraude: revisa el IBAN antes de pagar esta factura.</strong></p>
+                    <field name="nds_iban_message" class="d-block" style="white-space: pre-line;"/>
+                    <p class="mb-0 mt-1">Llama al proveedor a un teléfono que ya tengáis (nunca al que venga en el
+                        correo o en la factura). Mientras la alerta siga activa no se puede validar ni pagar.</p>
+                </div>
+                <div class="alert alert-success mb-0" role="status" invisible="nds_iban_state != 'verified'">
+                    IBAN verificado a mano por <field name="nds_iban_verified_by_id" class="d-inline"/>
+                    el <field name="nds_iban_verified_on" class="d-inline"/>:
+                    <field name="nds_iban_verified_note" class="d-inline"/>
+                </div>
+            </xpath>
+            <xpath expr="//group[@id='other_tab_group']" position="inside">
+                <group string="Control antifraude de IBAN" name="nds_iban_group"
+                       invisible="move_type not in ('in_invoice', 'in_refund')">
+                    <field name="nds_iban_state" widget="badge"
+                           decoration-danger="nds_iban_state in ('unknown', 'other_partner', 'untrusted')"
+                           decoration-success="nds_iban_state in ('ok', 'verified')"/>
+                    <field name="nds_iban_detected" invisible="not nds_iban_detected"/>
+                    <field name="nds_iban_checked_on" invisible="not nds_iban_checked_on"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_in_invoice_tree_nds_iban_guard" model="ir.ui.view">
+        <field name="name">account.move.list.nds.iban.guard</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_in_invoice_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="nds_iban_state" optional="show" widget="badge" string="Control IBAN"
+                       decoration-danger="nds_iban_state in ('unknown', 'other_partner', 'untrusted')"
+                       decoration-success="nds_iban_state in ('ok', 'verified')"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_invoice_filter_nds_iban_guard" model="ir.ui.view">
+        <field name="name">account.move.search.nds.iban.guard</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter string="Alerta de IBAN" name="nds_iban_alert"
+                        domain="[('nds_iban_state', 'in', ('unknown', 'other_partner', 'untrusted'))]"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

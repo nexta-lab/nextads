@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="nds_iban_verify_wizard_form" model="ir.ui.view">
+        <field name="name">nds.iban.verify.wizard.form</field>
+        <field name="model">nds.iban.verify.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Verificar IBAN">
+                <div class="alert alert-warning" role="alert">
+                    Confirma el IBAN llamando al proveedor a un teléfono que ya tuvierais antes de esta factura.
+                    Nunca uses el teléfono o el correo que vengan en la propia factura o en el mensaje.
+                </div>
+                <group>
+                    <field name="move_id" invisible="1"/>
+                    <field name="partner_id"/>
+                    <field name="detected"/>
+                    <field name="message"/>
+                    <field name="note" placeholder="Con quién has hablado, a qué teléfono y qué te ha confirmado"/>
+                    <field name="trust_accounts" invisible="not detected"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirmar verificación" class="btn-primary"/>
+                    <button string="Cancelar" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

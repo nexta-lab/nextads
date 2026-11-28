@@ -53,6 +53,8 @@ class TestIbanTools(AccountTestInvoicingCommon):
         # Dígitos de control incorrectos: se ignora.
         wrong = IBAN_GOOD[:-1] + ('0' if IBAN_GOOD[-1] != '0' else '1')
         self.assertEqual(find_ibans("IBAN %s" % wrong), [])
+        # En España el BBAN es solo numérico: letras pegadas al número no forman un IBAN.
+        self.assertEqual(find_ibans("ES10 8B16 7310 10NE XTAS OLUC"), [])
         # Palabras que empiezan como un IBAN no cuentan.
         self.assertEqual(find_ibans("PROVEEDORES12 S.L. y ES12 sin más"), [])
 
@@ -164,6 +166,25 @@ class TestIbanGuard(AccountTestInvoicingCommon):
         self.assertEqual(bill.nds_iban_state, 'na')
         bill.action_post()
         self.assertEqual(bill.state, 'posted')
+
+    def test_first_account_of_vendor(self):
+        vendor2 = self.env['res.partner'].create({'name': 'Proveedor nuevo'})
+        bill = self.init_invoice('in_invoice', partner=vendor2, invoice_date='2026-11-01', amounts=[50])
+        self.env['ir.attachment'].create({
+            'name': 'f.pdf', 'res_model': 'account.move', 'res_id': bill.id,
+            'mimetype': 'application/pdf', 'raw': make_pdf("IBAN %s" % spaced(IBAN_FRAUD))})
+        self.assertEqual(bill.nds_iban_state, 'untrusted')
+        self.assertIn('aún no tiene ninguna cuenta', bill.nds_iban_message)
+
+    def test_posted_bill_check_without_activity(self):
+        bill = self._bill("IBAN %s" % spaced(IBAN_GOOD))
+        bill.action_post()
+        self.env['ir.attachment'].create({
+            'name': 'otra.pdf', 'res_model': 'account.move', 'res_id': bill.id,
+            'mimetype': 'application/pdf', 'raw': make_pdf("IBAN %s" % spaced(IBAN_FRAUD))})
+        bill.action_nds_iban_check()
+        self.assertEqual(bill.nds_iban_state, 'unknown')
+        self.assertFalse(bill.activity_ids)
 
     def test_selected_untrusted_bank_without_pdf(self):
         new_bank = self.env['res.partner.bank'].create({'partner_id': self.vendor.id, 'acc_number': IBAN_FRAUD})

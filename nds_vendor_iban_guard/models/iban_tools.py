@@ -16,6 +16,12 @@ IBAN_LENGTHS = {
     'AE': 23, 'MA': 28, 'TR': 26, 'UA': 29,
 }
 
+# Países cuyo BBAN (lo que va tras los 4 primeros caracteres) es solo numérico.
+NUMERIC_BBAN = {
+    'AT', 'BE', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'HR', 'HU', 'LT', 'NO', 'PL', 'PT', 'SE', 'SI',
+    'SK', 'AD',
+}
+
 # Inicio de un IBAN: dos letras de país + dos dígitos de control.
 _START = re.compile(r'(?<![A-Z0-9])([A-Z]{2})\s?(\d{2})')
 # Separadores que se toleran dentro de un IBAN escrito en un PDF.
@@ -37,6 +43,8 @@ def is_valid_iban(iban):
         return False
     expected = IBAN_LENGTHS.get(iban[:2])
     if expected and len(iban) != expected:
+        return False
+    if iban[:2] in NUMERIC_BBAN and not iban[4:].isdigit():
         return False
     rearranged = iban[4:] + iban[:4]
     digits = ''.join(str(int(ch, 36)) for ch in rearranged)

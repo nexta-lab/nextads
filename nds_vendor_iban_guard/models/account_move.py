@@ -146,6 +146,14 @@ class AccountMove(models.Model):
                 ('sanitized_acc_number', '=', iban),
                 ('partner_id.commercial_partner_id', '!=', partner.id),
             ], limit=3)
+            if not partner_banks:
+                # Primera vez que aparece una cuenta de este proveedor: verificar una sola vez.
+                raise_to('untrusted')
+                problems.append(_(
+                    "%(partner)s aún no tiene ninguna cuenta bancaria registrada y la factura indica "
+                    "%(iban)s. Verifícala una vez con el proveedor y márcala de confianza.",
+                    partner=partner.display_name.rstrip("."), iban=format_iban(iban)))
+                continue
             if others:
                 raise_to('other_partner')
                 problems.append(_(
@@ -168,7 +176,9 @@ class AccountMove(models.Model):
 
         if problems:
             trusted = partner_banks.filtered(lambda b: b.active and b.allow_out_payment)
-            if trusted:
+            if not partner_banks:
+                pass
+            elif trusted:
                 problems.append(_("Cuentas de confianza del proveedor: %(list)s.",
                                   list=", ".join(format_iban(b.acc_number) for b in trusted)))
             else:
@@ -207,7 +217,7 @@ class AccountMove(models.Model):
                 'nds_iban_message': message,
                 'nds_iban_checked_on': fields.Datetime.now(),
             })
-            if state in ALERT_STATES and previous_state not in ALERT_STATES:
+            if state in ALERT_STATES and previous_state not in ALERT_STATES and move.state == 'draft':
                 move._nds_iban_notify_alert()
         return True
 

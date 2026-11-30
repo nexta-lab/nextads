@@ -34,14 +34,16 @@ class SaleOrder(models.Model):
     # nadie los toque, se actualizan al cambiar la plantilla o las líneas; en cuanto se retocan,
     # se respeta lo escrito. Solo en presupuestos (borrador o enviado).
     nds_punto_partida = fields.Text(
-        string="Punto de partida",
+        string="Vuestra situación",
         compute='_compute_nds_proposal_texts', store=True, readonly=False, copy=True,
-        help="Qué necesita el cliente. Escribid seguido: cada salto de línea empieza un párrafo nuevo.",
+        help="Lo que nos ha contado el cliente: qué le pasa hoy y qué quiere conseguir, con sus palabras. "
+             "Escribid seguido: cada salto de línea empieza un párrafo nuevo.",
     )
     nds_que_haremos = fields.Text(
         string="Qué vamos a hacer",
         compute='_compute_nds_proposal_texts', store=True, readonly=False, copy=True,
-        help="Cómo lo vamos a resolver. Cada salto de línea empieza un párrafo nuevo.",
+        help="Cómo lo vamos a resolver y qué gana el cliente con cada parte. "
+             "Cada salto de línea empieza un párrafo nuevo.",
     )
     nds_incluye = fields.Text(
         string="Qué incluye",
@@ -54,7 +56,11 @@ class SaleOrder(models.Model):
     nds_incluye_auto = fields.Text(compute='_compute_nds_proposal_texts', store=True, copy=True)
     nds_nota_importe = fields.Char(
         string="Nota bajo el importe",
-        help="Por ejemplo, horas y precio por hora, o lo que no está incluido.",
+        help="Por ejemplo, qué cubre el precio o lo que no está incluido. Nunca horas ni precio por hora.",
+    )
+    nds_arranque = fields.Char(
+        string="Arranque",
+        help="Cuándo podemos empezar, si ya lo sabemos. Ej.: semana del 12 de enero.",
     )
     nds_plazo = fields.Char(string="Plazo estimado")
     nds_proposal_missing = fields.Boolean(

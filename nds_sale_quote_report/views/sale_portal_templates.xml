@@ -76,7 +76,7 @@
                             <div class="nds-p-stat"><strong>40</strong><span>Referencias publicadas en nuestra ficha de partner</span></div>
                         </div>
                         <div class="col-6 col-xl-3">
-                            <div class="nds-p-stat"><strong>Equipo</strong><span>Desarrolladores, consultores, sistemas y marketing a vuestro servicio</span></div>
+                            <div class="nds-p-stat"><strong>9</strong><span>Personas en el equipo: desarrollo, consultoría, sistemas y marketing</span></div>
                         </div>
                     </div>
                     <h3 class="nds-p-h3">Cómo trabajamos</h3>
@@ -84,8 +84,8 @@
                         <li><strong>Primero entendemos vuestra empresa.</strong> Después hablamos de software.</li>
                         <li><strong>Lo más estándar posible.</strong> Cada desarrollo a medida se convierte en deuda
                             técnica a futuro. Por tanto, siempre trabajaremos con los desarrollos imprescindibles.</li>
-                        <li><strong>Alcance y coste claros antes de empezar.</strong> Si aparece algo nuevo por el camino,
-                            lo vemos con vosotros antes de seguir.</li>
+                        <li><strong>Alcance y precio cerrados antes de empezar.</strong> Si aparece algo nuevo por el camino,
+                            lo valoramos con vosotros antes de hacerlo.</li>
                         <li><strong>Os decimos que no</strong> cuando algo no es viable o no os conviene.</li>
                     </ul>
                 </section>
@@ -97,7 +97,7 @@
                     <div class="row g-4">
                         <div class="col-lg-7 col-xl-8">
                             <div class="nds-p-block" t-if="sale_order._nds_paragraphs('nds_punto_partida')">
-                                <div class="nds-p-label"><span class="nds-p-bar"/>Punto de partida</div>
+                                <div class="nds-p-label"><span class="nds-p-bar"/>Vuestra situación</div>
                                 <p t-foreach="sale_order._nds_paragraphs('nds_punto_partida')" t-as="nds_par" t-out="nds_par"/>
                             </div>
                             <div class="nds-p-block" t-if="sale_order._nds_paragraphs('nds_que_haremos')">
@@ -118,6 +118,11 @@
                                      t-options='{"widget": "monetary", "display_currency": sale_order.currency_id}'/>
                                 <div class="nds-p-small">IVA no incluido</div>
                                 <div class="nds-p-note" t-if="sale_order.nds_nota_importe" t-out="sale_order.nds_nota_importe"/>
+                                <t t-if="sale_order.nds_arranque">
+                                    <div class="nds-p-sep"/>
+                                    <span class="nds-p-meta-label">Arranque</span>
+                                    <div class="nds-p-value" t-out="sale_order.nds_arranque"/>
+                                </t>
                                 <t t-if="sale_order.nds_plazo">
                                     <div class="nds-p-sep"/>
                                     <span class="nds-p-meta-label">Plazo estimado</span>
@@ -127,6 +132,7 @@
                                     <div class="nds-p-sep"/>
                                     <span class="nds-p-meta-label">Válido hasta</span>
                                     <div class="nds-p-value" t-field="sale_order.validity_date"/>
+                                    <div class="nds-p-small">Hasta esa fecha mantenemos el precio y la disponibilidad del equipo.</div>
                                 </t>
                             </div>
                         </div>
@@ -156,25 +162,34 @@
                         <div class="col-md-4">
                             <div class="nds-p-step">
                                 <span class="nds-p-step-n">1</span>
-                                <strong>Aceptad el presupuesto</strong>
-                                <p>Desde este enlace podéis revisarlo, firmarlo y aceptarlo en línea, sin imprimir nada.</p>
+                                <strong>Aceptad la propuesta</strong>
+                                <p>Desde este enlace podéis revisarla, firmarla y aceptarla en línea, sin imprimir nada.</p>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="nds-p-step">
                                 <span class="nds-p-step-n">2</span>
                                 <strong>Fijamos el arranque</strong>
-                                <p>Os contactamos para acordar fechas, personas de referencia y los primeros pasos.</p>
+                                <p>Os llamamos para cerrar la fecha de inicio, las personas de referencia y lo que necesitamos de vosotros.</p>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="nds-p-step">
                                 <span class="nds-p-step-n">3</span>
                                 <strong>Nos ponemos en marcha</strong>
-                                <p>Empezamos a trabajar y os mantenemos al tanto en cada fase.</p>
+                                <p>Trabajamos por fases y os informamos al cerrar cada una, hasta dejarlo funcionando.</p>
                             </div>
                         </div>
                     </div>
+                    <h3 class="nds-p-h3">Dudas habituales</h3>
+                    <ul class="nds-p-arrows">
+                        <li><strong>¿Por qué tiene fecha de validez?</strong> Hasta esa fecha mantenemos el precio y la
+                            disponibilidad del equipo para vuestro arranque. Pasada esa fecha, lo revisamos con vosotros.</li>
+                        <li><strong>¿Cómo se paga?</strong> Los proyectos se facturan por hitos, al terminar cada uno, y los
+                            servicios mensuales se domicilian, salvo que las condiciones digan otra cosa.</li>
+                        <li><strong>¿Qué pasa al firmar?</strong> Os abrimos una mesa de ayuda propia, con su correo, para
+                            que cualquier petición o incidencia tenga seguimiento.</li>
+                    </ul>
                 </section>
 
                 <section class="nds-p-closing">
@@ -193,7 +208,7 @@
                             <div class="nds-p-contact-line" t-if="sale_order.company_id.phone">
                                 <a t-att-href="'tel:%s' % sale_order.company_id.phone.replace(' ', '')" t-out="sale_order.company_id.phone"/>
                             </div>
-                            <div class="nds-p-contact-hint">¿Alguna duda? Escribidnos aquí debajo y os contestamos en este mismo hilo.</div>
+                            <div class="nds-p-contact-hint">¿Alguna duda antes de decidir? Llamadnos o escribidnos aquí debajo y lo resolvemos en una llamada corta. Preferimos aclararlo todo antes de empezar.</div>
                         </div>
                     </div>
                 </section>

@@ -10,6 +10,7 @@ NDS_QUOTATION_FIELD_PATHS = {
     'order_date': 'nds_quote_date',
     'user_id__name': 'user_id.name',
     'user_id__email': 'user_id.email',
+    'company_id__phone': 'company_id.phone',
     'amount_untaxed': 'amount_untaxed',
     'validity_date': 'validity_date',
 }

@@ -27,12 +27,13 @@
                         <field name="nds_asunto" placeholder="Ej.: Web corporativa y posicionamiento orgánico"/>
                     </group>
                     <group string="Vuestra propuesta">
-                        <field name="nds_punto_partida" placeholder="Qué necesita el cliente y de dónde parte."/>
-                        <field name="nds_que_haremos" placeholder="Cómo lo vamos a resolver."/>
+                        <field name="nds_punto_partida" placeholder="Qué le pasa hoy al cliente y qué quiere conseguir."/>
+                        <field name="nds_que_haremos" placeholder="Cómo lo vamos a resolver y qué gana con cada parte."/>
                         <field name="nds_incluye" placeholder="Un elemento por línea."/>
                     </group>
                     <group string="Recuadro del importe">
-                        <field name="nds_nota_importe" placeholder="Ej.: 12 h a 60 €/h. Licencia de Odoo por vuestra cuenta."/>
+                        <field name="nds_nota_importe" placeholder="Ej.: Precio cerrado por el trabajo descrito; lo que quede fuera se presupuesta aparte."/>
+                        <field name="nds_arranque" placeholder="Ej.: semana del 12 de enero."/>
                         <field name="nds_plazo" placeholder="Ej.: 3 semanas desde que nos entregáis el contenido."/>
                     </group>
                 </page>

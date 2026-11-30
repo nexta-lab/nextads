@@ -34,7 +34,7 @@
                     <tr>
                         <td class="nds-prop-main">
                             <div class="nds-prop-block" t-if="doc._nds_paragraphs('nds_punto_partida')">
-                                <div class="nds-prop-label"><span class="nds-prop-bar"/>Punto de partida</div>
+                                <div class="nds-prop-label"><span class="nds-prop-bar"/>Vuestra situación</div>
                                 <p t-foreach="doc._nds_paragraphs('nds_punto_partida')" t-as="nds_par" t-out="nds_par"/>
                             </div>
                             <div class="nds-prop-block" t-if="doc._nds_paragraphs('nds_que_haremos')">
@@ -59,6 +59,11 @@
                             </div>
                             <div class="nds-prop-small">IVA no incluido</div>
                             <div class="nds-prop-note" t-if="doc.nds_nota_importe" t-out="doc.nds_nota_importe"/>
+                            <t t-if="doc.nds_arranque">
+                                <div class="nds-prop-sep"/>
+                                <span class="nds-label">Arranque</span>
+                                <div class="nds-prop-value" t-out="doc.nds_arranque"/>
+                            </t>
                             <t t-if="doc.nds_plazo">
                                 <div class="nds-prop-sep"/>
                                 <span class="nds-label">Plazo estimado</span>
@@ -68,12 +73,12 @@
                                 <div class="nds-prop-sep"/>
                                 <span class="nds-label">Válido hasta</span>
                                 <div class="nds-prop-value"><span t-field="doc.validity_date"/></div>
+                                <div class="nds-prop-small">Hasta esa fecha mantenemos el precio y la disponibilidad del equipo.</div>
                             </t>
                             <div class="nds-prop-sep"/>
                             <div class="nds-prop-foot">
-                                El detalle por conceptos, las condiciones y las formas de pago están en las
-                                páginas siguientes. Desde el enlace del correo podéis aceptar y firmar
-                                el presupuesto en línea.
+                                Detalle y condiciones, en las páginas siguientes. Para aceptarlo, firmad en
+                                línea desde el enlace del correo.
                             </div>
                         </td>
                     </tr>

@@ -179,6 +179,24 @@
             <t t-set="nds_pending_section" t-value="False"/>
         </xpath>
 
+        <!-- 6b. Servicios a precio cerrado: una unidad por el total de la línea, sin horas ni precio por hora -->
+        <xpath expr="//td[@name='td_quantity']" position="replace">
+            <td name="td_quantity" class="text-end text-nowrap">
+                <t t-if="line._nds_hide_hours()"><span>1</span></t>
+                <t t-else="">
+                    <span t-field="line.product_uom_qty"/>
+                    <span t-field="line.product_uom"/>
+                </t>
+            </td>
+        </xpath>
+        <xpath expr="//td[@name='td_priceunit']" position="replace">
+            <td name="td_priceunit" class="text-end text-nowrap">
+                <span t-if="line._nds_hide_hours()" t-out="line._nds_client_price_unit()"
+                      t-options='{"widget": "float", "decimal_precision": "Product Price"}'/>
+                <span t-else="" t-field="line.price_unit"/>
+            </td>
+        </xpath>
+
         <!-- 7. Condiciones: cada cláusula con su título en un bloque que no se separa al paginar -->
         <xpath expr="//span[@name='order_note']" position="replace">
             <!-- Filas de tabla y no div: wkhtmltopdf solo respeta «no partir» en las filas -->

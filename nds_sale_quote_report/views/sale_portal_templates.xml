@@ -55,14 +55,14 @@
                     <h2 class="nds-p-h2">Quiénes somos</h2>
                     <div class="row g-4 nds-p-intro" lang="es">
                         <div class="col-md-6">
-                            <p>Somos <strong>Nexta Digital Solutions</strong>, una consultora tecnológica que nació en
-                            2020 y que recientemente ha alcanzado el nivel de <strong>Odoo Silver Partner</strong>.
-                            Ayudamos a las empresas a ordenar, digitalizar y automatizar su gestión.</p>
+                            <p>Somos <strong>Nexta Digital Solutions</strong>, consultora tecnológica y
+                            <strong>Odoo Silver Partner</strong>. Nuestro trabajo es que tu empresa funcione mejor:
+                            ordenamos tus procesos, los digitalizamos y automatizamos lo que hoy te quita tiempo.</p>
                         </div>
                         <div class="col-md-6">
-                            <p>Formamos parte del <strong>Grupo Nexta</strong>, un grupo de empresas familiar que fue
-                            nuestro primer cliente y es ejemplo de digitalización: nuestras empresas se gestionan con
-                            Odoo, lo mismo que proponemos y utilizamos en nuestro día a día.</p>
+                            <p>Formamos parte del <strong>Grupo Nexta</strong>, un grupo familiar de empresas que fue
+                            nuestro primer cliente. Todas se gestionan con Odoo: lo que te proponemos es lo mismo que
+                            usamos nosotros cada día.</p>
                         </div>
                     </div>
                     <div class="row g-3 nds-p-stats">
@@ -73,20 +73,20 @@
                             <div class="nds-p-stat"><strong>Silver</strong><span>Nivel de partner de Odoo en España</span></div>
                         </div>
                         <div class="col-6 col-xl-3">
-                            <div class="nds-p-stat"><strong>40</strong><span>Referencias publicadas en nuestra ficha de partner</span></div>
+                            <div class="nds-p-stat"><strong>44</strong><span>Clientes en activo que ya trabajan con Odoo</span></div>
                         </div>
                         <div class="col-6 col-xl-3">
-                            <div class="nds-p-stat"><strong>9</strong><span>Personas en el equipo: desarrollo, consultoría, sistemas y marketing</span></div>
+                            <div class="nds-p-stat"><strong>Equipo</strong><span>Consultores, programadores, sistemas informáticos y marketing</span></div>
                         </div>
                     </div>
                     <h3 class="nds-p-h3">Cómo trabajamos</h3>
                     <ul class="nds-p-arrows">
-                        <li><strong>Primero entendemos vuestra empresa.</strong> Después hablamos de software.</li>
+                        <li><strong>Primero entendemos tu empresa.</strong> Después hablamos de software.</li>
                         <li><strong>Lo más estándar posible.</strong> Cada desarrollo a medida se convierte en deuda
                             técnica a futuro. Por tanto, siempre trabajaremos con los desarrollos imprescindibles.</li>
                         <li><strong>Alcance y precio cerrados antes de empezar.</strong> Si aparece algo nuevo por el camino,
-                            lo valoramos con vosotros antes de hacerlo.</li>
-                        <li><strong>Os decimos que no</strong> cuando algo no es viable o no os conviene.</li>
+                            lo valoramos contigo antes de hacerlo.</li>
+                        <li><strong>Te decimos que no</strong> cuando algo no es viable o no te conviene.</li>
                     </ul>
                 </section>
 
@@ -97,7 +97,7 @@
                     <div class="row g-4">
                         <div class="col-lg-7 col-xl-8">
                             <div class="nds-p-block" t-if="sale_order._nds_paragraphs('nds_punto_partida')">
-                                <div class="nds-p-label"><span class="nds-p-bar"/>Vuestra situación</div>
+                                <div class="nds-p-label"><span class="nds-p-bar"/>Punto de partida</div>
                                 <p t-foreach="sale_order._nds_paragraphs('nds_punto_partida')" t-as="nds_par" t-out="nds_par"/>
                             </div>
                             <div class="nds-p-block" t-if="sale_order._nds_paragraphs('nds_que_haremos')">

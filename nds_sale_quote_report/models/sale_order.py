@@ -34,9 +34,9 @@ class SaleOrder(models.Model):
     # nadie los toque, se actualizan al cambiar la plantilla o las líneas; en cuanto se retocan,
     # se respeta lo escrito. Solo en presupuestos (borrador o enviado).
     nds_punto_partida = fields.Text(
-        string="Vuestra situación",
+        string="Punto de partida",
         compute='_compute_nds_proposal_texts', store=True, readonly=False, copy=True,
-        help="Lo que nos ha contado el cliente: qué le pasa hoy y qué quiere conseguir, con sus palabras. "
+        help="Qué necesita la empresa del cliente, dicho a ella directamente y concreto para este trabajo. "
              "Escribid seguido: cada salto de línea empieza un párrafo nuevo.",
     )
     nds_que_haremos = fields.Text(
@@ -66,8 +66,13 @@ class SaleOrder(models.Model):
     nds_proposal_missing = fields.Boolean(
         string="Falta «Qué vamos a hacer»", compute='_compute_nds_proposal_missing')
 
-    @api.depends('sale_order_template_id', 'order_line.product_id', 'order_line.name',
-                 'order_line.display_type')
+    @api.depends('sale_order_template_id', 'partner_id', 'order_line.product_id', 'order_line.name',
+                 'order_line.display_type',
+                 # Si cambian los textos de la plantilla o de los productos, los presupuestos abiertos
+                 # que no se hayan retocado se ponen al día solos
+                 'sale_order_template_id.nds_punto_partida', 'sale_order_template_id.nds_que_haremos',
+                 'sale_order_template_id.nds_incluye',
+                 'order_line.product_id.nds_proposal_situation', 'order_line.product_id.nds_proposal_text')
     def _compute_nds_proposal_texts(self):
         for order in self:
             editable = order.state in ('draft', 'sent')
@@ -127,12 +132,40 @@ class SaleOrder(models.Model):
             return self[field_name]
         return self._nds_auto_text(field_name)
 
+    # «S.L.», «S.L.U.», «SLU», «S.A.»… al final del nombre, con o sin puntos y con o sin coma delante
+    _NDS_LEGAL_SUFFIX = re.compile(r'[\s,]+S\.?\s?[LA]\.?(?:\s?[UPL]\.?)?\s*$', re.IGNORECASE)
+
+    def _nds_company_name(self):
+        """Nombre de la empresa del cliente para {empresa}, sin «S.L.» y similares.
+        Si el cliente es un particular, «vuestra empresa»."""
+        self.ensure_one()
+        partner = self.partner_id.commercial_partner_id
+        if not partner or not partner.is_company:
+            return "vuestra empresa"
+        name = ' '.join((partner.name or '').split())
+        name = self._NDS_LEGAL_SUFFIX.sub('', name).strip(' ,')
+        return name or "vuestra empresa"
+
     def _nds_auto_text(self, field_name):
+        """Texto automático con {empresa} ya cambiado por el nombre del cliente."""
+        self.ensure_one()
+        text = self._nds_auto_text_raw(field_name)
+        if text and '{empresa}' in text:
+            text = text.replace('{empresa}', self._nds_company_name())
+        return text
+
+    def _nds_auto_text_raw(self, field_name):
         """Texto automático: el de la plantilla, el de los productos o el de las líneas."""
         self.ensure_one()
         template = self.sale_order_template_id
         if template and field_name in template._fields and template[field_name]:
             return template[field_name]
+        if field_name == 'nds_punto_partida':
+            # El del servicio principal: el primer producto del presupuesto que lo tenga
+            for line in self.order_line.filtered(lambda l: not l.display_type and l.product_id):
+                if line.product_id.product_tmpl_id.nds_proposal_situation:
+                    return line.product_id.product_tmpl_id.nds_proposal_situation
+            return ''
         if field_name == 'nds_que_haremos':
             texts = []
             for product in self.order_line.filtered(lambda l: not l.display_type).product_id.product_tmpl_id:

@@ -13,8 +13,9 @@
                         Escribid seguido, sin cortar las líneas a mano: el diseño las ajusta solo.
                         Cada salto de línea empieza un párrafo nuevo y, en «Qué incluye», un elemento nuevo de la lista.
                         Los textos vienen ya escritos con los de la plantilla de presupuesto y los de cada producto
-                        (ficha del producto › Ventas › «Qué hacemos en este servicio»); «Qué incluye», con los servicios del presupuesto.
+                        (ficha del producto › Ventas › «Punto de partida del cliente» y «Qué hacemos en este servicio»); «Qué incluye», con los servicios del presupuesto.
                         Retocadlos aquí: lo que dejéis tal cual se actualiza si cambiáis la plantilla o las líneas; lo que retoquéis se respeta.
+                        En el punto de partida, habladle a su empresa: concreto para este trabajo y con su nombre si encaja.
                     </div>
                     <field name="nds_punto_partida_auto" invisible="1" force_save="1"/>
                     <field name="nds_que_haremos_auto" invisible="1" force_save="1"/>
@@ -27,7 +28,7 @@
                         <field name="nds_asunto" placeholder="Ej.: Web corporativa y posicionamiento orgánico"/>
                     </group>
                     <group string="Vuestra propuesta">
-                        <field name="nds_punto_partida" placeholder="Qué le pasa hoy al cliente y qué quiere conseguir."/>
+                        <field name="nds_punto_partida" placeholder="Qué necesita su empresa, dicho a ella y concreto para este trabajo."/>
                         <field name="nds_que_haremos" placeholder="Cómo lo vamos a resolver y qué gana con cada parte."/>
                         <field name="nds_incluye" placeholder="Un elemento por línea."/>
                     </group>
@@ -49,6 +50,8 @@
         <field name="arch" type="xml">
             <xpath expr="//page[@name='sales']//group[@name='description']" position="after">
                 <group string="Propuesta al cliente" name="nds_proposal">
+                    <field name="nds_proposal_situation" colspan="2"
+                           placeholder="Ej.: En {empresa} necesitáis una funcionalidad que Odoo no trae de serie para un proceso concreto."/>
                     <field name="nds_proposal_text" colspan="2" nolabel="1"
                            placeholder="En qué consiste el servicio y qué hacemos nosotros. Sale en «Vuestra propuesta» cuando el presupuesto no trae texto propio."/>
                 </group>

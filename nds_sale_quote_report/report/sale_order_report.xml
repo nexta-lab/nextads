@@ -34,7 +34,7 @@
                     <tr>
                         <td class="nds-prop-main">
                             <div class="nds-prop-block" t-if="doc._nds_paragraphs('nds_punto_partida')">
-                                <div class="nds-prop-label"><span class="nds-prop-bar"/>Vuestra situación</div>
+                                <div class="nds-prop-label"><span class="nds-prop-bar"/>Punto de partida</div>
                                 <p t-foreach="doc._nds_paragraphs('nds_punto_partida')" t-as="nds_par" t-out="nds_par"/>
                             </div>
                             <div class="nds-prop-block" t-if="doc._nds_paragraphs('nds_que_haremos')">

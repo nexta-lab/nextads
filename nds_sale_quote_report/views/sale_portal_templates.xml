@@ -232,5 +232,28 @@
                 </div>
             </td>
         </xpath>
+        <!-- Servicios a precio cerrado: una unidad por el total de la línea, sin horas ni precio por hora -->
+        <xpath expr="//td[@id='quote_qty_td']" position="replace">
+            <td class="text-end" id="quote_qty_td">
+                <div id="quote_qty">
+                    <t t-if="line._nds_hide_hours()">1</t>
+                    <t t-else="">
+                        <span t-field="line.product_uom_qty"/>
+                        <span t-field="line.product_uom"/>
+                    </t>
+                </div>
+            </td>
+        </xpath>
+        <xpath expr="//td[.//*[@t-field='line.price_unit']]" position="replace">
+            <td t-attf-class="text-end {{ 'd-none d-sm-table-cell' if report_type == 'html' else '' }}">
+                <t t-set="nds_unit" t-value="line._nds_client_price_unit() if line._nds_hide_hours() else line.price_unit"/>
+                <div t-if="line.discount &gt; 0" t-att-class="'text-danger text-end'" style="text-decoration: line-through">
+                    <t t-out="nds_unit" t-options='{"widget": "float", "decimal_precision": "Product Price"}'/>
+                </div>
+                <div>
+                    <t t-out="(1 - line.discount / 100.0) * nds_unit" t-options='{"widget": "float", "decimal_precision": "Product Price"}'/>
+                </div>
+            </td>
+        </xpath>
     </template>
 </odoo>

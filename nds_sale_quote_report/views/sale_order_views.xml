@@ -50,6 +50,7 @@
         <field name="arch" type="xml">
             <xpath expr="//page[@name='sales']//group[@name='description']" position="after">
                 <group string="Propuesta al cliente" name="nds_proposal">
+                    <field name="nds_precio_cerrado"/>
                     <field name="nds_proposal_situation" colspan="2"
                            placeholder="Ej.: En {empresa} se necesita una funcionalidad que Odoo no tiene de serie para un proceso concreto en vuestro trabajo."/>
                     <field name="nds_proposal_text" colspan="2" nolabel="1"

@@ -32,6 +32,9 @@
                         <field name="nds_que_haremos" placeholder="Cómo lo vamos a resolver y qué gana con cada parte."/>
                         <field name="nds_incluye" placeholder="Un elemento por línea."/>
                     </group>
+                    <group string="Horas">
+                        <field name="nds_ocultar_horas"/>
+                    </group>
                     <group string="Recuadro del importe">
                         <field name="nds_nota_importe" placeholder="Ej.: Precio cerrado por el trabajo descrito; lo que quede fuera se presupuesta aparte."/>
                         <field name="nds_arranque" placeholder="Ej.: semana del 12 de enero."/>
@@ -76,6 +79,7 @@
                         <field name="nds_punto_partida"/>
                         <field name="nds_que_haremos"/>
                         <field name="nds_incluye" placeholder="Un elemento por línea."/>
+                        <field name="nds_ocultar_horas"/>
                     </group>
                 </page>
             </xpath>

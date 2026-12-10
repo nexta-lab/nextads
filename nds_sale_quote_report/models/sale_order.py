@@ -63,6 +63,21 @@ class SaleOrder(models.Model):
         help="Cuándo podemos empezar, si ya lo sabemos. Ej.: semana del 12 de enero.",
     )
     nds_plazo = fields.Char(string="Plazo estimado")
+    nds_ocultar_horas = fields.Boolean(
+        string="Precio cerrado: sin horas al cliente",
+        compute='_compute_nds_ocultar_horas', store=True, readonly=False, copy=True,
+        help="Marcado: en las líneas de servicios por horas el cliente ve una unidad por el total, "
+             "sin horas ni precio por hora; las horas siguen aquí como estimación interna. "
+             "Desmarcado: las líneas salen como en el estándar de Odoo, con sus horas. "
+             "Viene marcado o no según la plantilla.")
+
+    @api.depends('sale_order_template_id')
+    def _compute_nds_ocultar_horas(self):
+        for order in self:
+            if order.sale_order_template_id:
+                order.nds_ocultar_horas = order.sale_order_template_id.nds_ocultar_horas
+            else:
+                order.nds_ocultar_horas = order.nds_ocultar_horas
     nds_proposal_missing = fields.Boolean(
         string="Falta «Qué vamos a hacer»", compute='_compute_nds_proposal_missing')
 

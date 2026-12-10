@@ -11,3 +11,7 @@ class SaleOrderTemplate(models.Model):
     nds_que_haremos = fields.Text(string="Qué vamos a hacer", translate=True)
     nds_incluye = fields.Text(string="Qué incluye", translate=True,
                               help="Un elemento por línea.")
+    nds_ocultar_horas = fields.Boolean(
+        string="Precio cerrado: sin horas al cliente",
+        help="Los presupuestos de esta plantilla vienen con «Precio cerrado» marcado. "
+             "El comercial puede desmarcarlo en cada presupuesto.")

@@ -20,8 +20,8 @@ class ProductTemplate(models.Model):
              "trae un texto propio. Cada salto de línea empieza un párrafo nuevo.",
     )
     nds_precio_cerrado = fields.Boolean(
-        string="Al cliente, a precio cerrado (sin horas)",
-        help="El presupuesto se calcula con las horas estimadas como cantidad, pero el cliente solo ve "
-             "una unidad por el importe total de la línea: ni horas ni precio por hora. "
-             "La estimación de horas queda como dato interno.",
+        string="Servicio por horas (se puede ocultar)",
+        help="Servicio que se presupuesta por horas. En los presupuestos con «Precio cerrado» marcado, "
+             "el cliente ve una unidad por el total de la línea, sin horas ni precio por hora; "
+             "las horas quedan como estimación interna. Sin esa casilla, sale como en el estándar.",
     )

@@ -50,7 +50,7 @@
         <t t-set="date_str" t-value="doc._nds_contract_date_str()"/>
         <t t-set="city" t-value="company.nds_contract_city or company.city"/>
         <t t-set="support_email" t-value="company.nds_contract_support_email or company.email"/>
-        <t t-set="romans" t-value="['I', 'II', 'III', 'IV']"/>
+        <t t-set="romans" t-value="['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']"/>
         <t t-set="nds_header_tag" t-value="'Documentación · %s' % doc.name"/>
         <t t-call="nds_sale_quote_report.external_layout_nds">
             <div class="page nds-contract">
@@ -75,6 +75,11 @@
                     <tr t-if="doc._nds_has_particular()">
                         <td class="nds-c-index-n" t-out="romans[len(parts)] if len(parts) &lt; len(romans) else 'IV'"/>
                         <td>Condiciones particulares de este pedido</td>
+                    </tr>
+                    <t t-set="nds_extra_start" t-value="len(parts) + (1 if doc._nds_has_particular() else 0)"/>
+                    <tr t-foreach="doc.env.context.get('nds_extra_titles') or []" t-as="extra">
+                        <td class="nds-c-index-n" t-out="romans[nds_extra_start + extra_index] if nds_extra_start + extra_index &lt; len(romans) else ''"/>
+                        <td t-out="extra"/>
                     </tr>
                 </table>
 

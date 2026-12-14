@@ -16,6 +16,9 @@ class NdsContractWizard(models.TransientModel):
     include_nda = fields.Boolean(string="Acuerdo de confidencialidad y encargo del tratamiento")
     include_hosting = fields.Boolean(string="Contrato de servidor y copias de seguridad")
     include_support = fields.Boolean(string="Contrato de soporte, mantenimiento y mejoras")
+    include_implementation = fields.Boolean(string="Contrato de implantación de Odoo")
+    include_development = fields.Boolean(string="Contrato de desarrollo a medida")
+    include_timepack = fields.Boolean(string="Contrato de bolsa de horas")
     include_sepa = fields.Boolean(string="Orden de domiciliación SEPA")
     nda_signed_on = fields.Date(related='order_id.partner_id.commercial_partner_id.nds_nda_signed_on')
     particular = fields.Html(string="Condiciones particulares", sanitize=True)
@@ -36,6 +39,9 @@ class NdsContractWizard(models.TransientModel):
                 'include_nda': 'nda' in suggested,
                 'include_hosting': 'hosting' in suggested,
                 'include_support': 'support' in suggested,
+                'include_implementation': 'implementation' in suggested,
+                'include_development': 'development' in suggested,
+                'include_timepack': 'timepack' in suggested,
                 'include_sepa': 'sepa' in suggested,
                 'particular': order.nds_contract_particular,
                 'attachment_ids': [fields.Command.set(order.nds_contract_attachment_ids.ids)],
@@ -46,7 +52,9 @@ class NdsContractWizard(models.TransientModel):
     def _compute_hint(self):
         for wizard in self:
             suggested = wizard.order_id._nds_contract_parts()
-            names = {'nda': "confidencialidad", 'hosting': "servidor", 'support': "soporte", 'sepa': "SEPA"}
+            names = {'nda': "confidencialidad", 'hosting': "servidor", 'support': "soporte", 'sepa': "SEPA",
+                     'implementation': "implantación", 'development': "desarrollo a medida",
+                     'timepack': "bolsa de horas"}
             wizard.hint = ("Vienen marcados los que corresponden por los servicios del presupuesto: %s."
                            % ', '.join(names[p] for p in suggested)) if suggested else \
                 "Por los servicios del presupuesto no hace falta ningún contrato estándar."
@@ -54,8 +62,13 @@ class NdsContractWizard(models.TransientModel):
     # ------------------------------------------------------------------ utilidades
     def _nds_parts(self):
         self.ensure_one()
-        return [p for p, on in (('nda', self.include_nda), ('hosting', self.include_hosting),
-                                ('support', self.include_support), ('sepa', self.include_sepa)) if on]
+        return [p for p, on in (('nda', self.include_nda),
+                                ('implementation', self.include_implementation),
+                                ('development', self.include_development),
+                                ('timepack', self.include_timepack),
+                                ('hosting', self.include_hosting),
+                                ('support', self.include_support),
+                                ('sepa', self.include_sepa)) if on]
 
     def _nds_save_on_order(self):
         """Las condiciones particulares y los documentos quedan guardados en el pedido."""

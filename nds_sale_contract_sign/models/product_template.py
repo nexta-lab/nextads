@@ -4,6 +4,9 @@ from odoo import fields, models
 NDS_CONTRACT_TYPES = [
     ('hosting', "Servidor y copias de seguridad"),
     ('support', "Soporte, mantenimiento y mejoras de Odoo"),
+    ('implementation', "Implantación de Odoo"),
+    ('timepack', "Bolsa de horas"),
+    ('development', "Desarrollo a medida"),
 ]
 
 

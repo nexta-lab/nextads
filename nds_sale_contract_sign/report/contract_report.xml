@@ -43,6 +43,58 @@
         <p>Ambas partes (las «Partes») se reconocen la capacidad legal necesaria para obligarse y</p>
     </template>
 
+    <!-- Cláusulas finales comunes de los contratos de proyecto (implantación, desarrollo y bolsa de horas) -->
+    <template id="report_nds_contract_project_final">
+        <h5><t t-out="n_conf"/>. Confidencialidad y protección de datos</h5>
+        <p>La confidencialidad, la no captación de personal y el tratamiento de datos personales se rigen por el
+            Acuerdo de Confidencialidad y su Anexo I, que forman parte de este contrato. Cuando NEXTA acceda a datos
+            personales de los que EL CLIENTE es responsable, lo hará como encargado del tratamiento, solo para prestar
+            el servicio contratado y siguiendo sus instrucciones.</p>
+
+        <h5><t t-out="n_final"/>. Disposiciones finales</h5>
+        <p><t t-out="n_final"/>.1. Ninguna de las Partes podrá ceder este contrato sin el consentimiento escrito de la otra,
+            salvo NEXTA a una sociedad de su grupo o en caso de fusión o escisión, comunicándolo por escrito.</p>
+        <p><t t-out="n_final"/>.2. Este contrato, junto con el Acuerdo de Confidencialidad, las condiciones particulares, si
+            las hay, y el presupuesto <t t-out="doc.name"/>, recoge todo lo pactado sobre su objeto. En caso de
+            discrepancia prevalecerán, por este orden: las condiciones particulares, este contrato y el presupuesto,
+            salvo en protección de datos, donde prevalecerá el Anexo I.</p>
+        <p><t t-out="n_final"/>.3. Las comunicaciones se harán a <t t-out="company.email"/> (NEXTA) y a
+            <t t-out="doc.partner_id.email or client.email"/> (EL CLIENTE).</p>
+        <p><t t-out="n_final"/>.4. Este contrato puede firmarse de forma manuscrita o electrónica, incluida la firma a través
+            de la aplicación Firma de Odoo, con idéntica validez. Si alguna cláusula fuera declarada nula, se tendrá por
+            no puesta y el resto conservará su validez.</p>
+        <p><t t-out="n_final"/>.5. El contrato es mercantil y se rige por la ley española. Antes de acudir a los tribunales,
+            las Partes intentarán resolver sus controversias mediante negociación directa, iniciada por comunicación
+            escrita con una propuesta concreta; si en treinta (30) días no hay acuerdo, quedará abierta la vía judicial.
+            Esta negociación tendrá la consideración de medio adecuado de solución de controversias a efectos de la Ley
+            Orgánica 1/2025, de 2 de enero. Las Partes se someten, con renuncia a cualquier otro fuero, a los Juzgados y
+            Tribunales de Castellón de la Plana.</p>
+    </template>
+
+    <!-- Responsabilidad común de los contratos de proyecto -->
+    <template id="report_nds_contract_project_liability">
+        <h5><t t-out="n_resp"/>. Responsabilidad</h5>
+        <p><t t-out="n_resp"/>.1. NEXTA prestará los servicios con la diligencia profesional propia del sector. Su obligación es
+            de medios: al tratarse de proyectos tecnológicos, el resultado depende también de la información, las
+            decisiones y la colaboración de EL CLIENTE.</p>
+        <p><t t-out="n_resp"/>.2. Las decisiones contables, fiscales, laborales y legales, y los criterios que se configuran en
+            Odoo a partir de ellas, corresponden a EL CLIENTE y a sus asesores. NEXTA configura el sistema según sus
+            indicaciones y no presta asesoramiento contable, fiscal, laboral ni jurídico.</p>
+        <p><t t-out="n_resp"/>.3. El software Odoo y los módulos de terceros cuentan con la garantía que ofrecen sus fabricantes.
+            NEXTA no responde de sus errores de origen, ni de las incidencias causadas por un uso indebido, por datos
+            erróneos introducidos por EL CLIENTE, por intervenciones de usuarios de EL CLIENTE o de terceros no
+            coordinadas con NEXTA, ni de las consecuencias de ciberataques, aunque colaborará de buena fe para
+            identificarlas y proponer soluciones.</p>
+        <p><t t-out="n_resp"/>.4. EL CLIENTE es responsable de mantener copias de seguridad de su base de datos, salvo que el
+            alojamiento esté contratado con NEXTA, en cuyo caso se aplica el contrato de servidor y copias de
+            seguridad.</p>
+        <p><t t-out="n_resp"/>.5. La responsabilidad total de NEXTA por este contrato se limita al importe pagado por EL CLIENTE
+            por él. Ninguna de las Partes responde de daños indirectos, pérdida de datos, lucro cesante ni pérdida de
+            negocio. Estas limitaciones no se aplican en caso de dolo o culpa grave, ni a las obligaciones del Acuerdo
+            de Confidencialidad. Ninguna de las Partes responde de los retrasos o incumplimientos debidos a fuerza
+            mayor.</p>
+    </template>
+
     <template id="report_nds_contract_document">
         <t t-set="client" t-value="doc.partner_id.commercial_partner_id"/>
         <t t-set="company" t-value="doc.company_id"/>
@@ -50,7 +102,7 @@
         <t t-set="date_str" t-value="doc._nds_contract_date_str()"/>
         <t t-set="city" t-value="company.nds_contract_city or company.city"/>
         <t t-set="support_email" t-value="company.nds_contract_support_email or company.email"/>
-        <t t-set="romans" t-value="['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']"/>
+        <t t-set="romans" t-value="['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV']"/>
         <t t-set="nds_header_tag" t-value="'Documentación · %s' % doc.name"/>
         <t t-call="nds_sale_quote_report.external_layout_nds">
             <div class="page nds-contract">
@@ -70,10 +122,13 @@
                             <t t-if="part == 'nda'">Acuerdo de confidencialidad y contrato de encargo del tratamiento (Anexo I)</t>
                             <t t-if="part == 'hosting'">Contrato de servidor y copias de seguridad</t>
                             <t t-if="part == 'support'">Contrato de soporte, mantenimiento y mejoras de Odoo</t>
+                            <t t-if="part == 'implementation'">Contrato de implantación de Odoo</t>
+                            <t t-if="part == 'development'">Contrato de desarrollo a medida</t>
+                            <t t-if="part == 'timepack'">Contrato de bolsa de horas</t>
                         </td>
                     </tr>
                     <tr t-if="doc._nds_has_particular()">
-                        <td class="nds-c-index-n" t-out="romans[len(parts)] if len(parts) &lt; len(romans) else 'IV'"/>
+                        <td class="nds-c-index-n" t-out="romans[len(parts)] if len(parts) &lt; len(romans) else ''"/>
                         <td>Condiciones particulares de este pedido</td>
                     </tr>
                     <t t-set="nds_extra_start" t-value="len(parts) + (1 if doc._nds_has_particular() else 0)"/>
@@ -438,6 +493,318 @@
                                 el Apéndice 1, con contrato de encargo y compromiso de no usar los datos para entrenar sus
                                 modelos.</p>
                         </div>
+                    </div>
+
+                    <!-- ===================================================================== -->
+                    <!-- CONTRATO DE IMPLANTACIÓN DE ODOO                                         -->
+                    <!-- ===================================================================== -->
+                    <div t-if="part == 'implementation'" class="nds-c-doc">
+                        <t t-set="rows" t-value="doc._nds_project_rows('implementation')"/>
+                        <div class="nds-c-docnum">Documento <t t-out="roman"/></div>
+                        <h3 class="nds-c-title">Contrato de implantación de Odoo</h3>
+                        <p>En <t t-out="city"/>, a <t t-out="date_str"/>.</p>
+                        <t t-call="nds_sale_contract_sign.report_nds_contract_parties">
+                            <t t-set="client_label" t-value="'EL CLIENTE'"/>
+                        </t>
+                        <h4 class="nds-c-h">Exponen</h4>
+                        <p>I. Que EL CLIENTE desea gestionar su empresa con Odoo y que NEXTA es partner oficial de Odoo
+                            (Odoo Silver Partner) y se dedica a su implantación.</p>
+                        <p>II. Que las Partes han firmado, o firman junto con este contrato, un Acuerdo de Confidencialidad
+                            y su Anexo I de encargo del tratamiento (el «Acuerdo de Confidencialidad»), que se aplica a este
+                            contrato.</p>
+                        <p>III. Que EL CLIENTE ha aceptado el presupuesto <b t-out="doc.name"/> y desea encargar a NEXTA la
+                            implantación descrita en él conforme a las siguientes</p>
+
+                        <h4 class="nds-c-h">Condiciones particulares</h4>
+                        <table class="nds-c-table">
+                            <thead><tr><th>Bloque o servicio</th><th class="text-end">Importe</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="rows" t-as="row">
+                                    <td t-out="row['title']"/>
+                                    <td class="text-end"><t t-out="row['amount']" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/> + IVA</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table class="nds-c-kv">
+                            <tr><td>Alcance</td><td>El descrito en el presupuesto <t t-out="doc.name"/>, a precio cerrado</td></tr>
+                            <tr><td>Fases</td><td>Inicio, adaptación y formación, estabilización y cierre</td></tr>
+                            <tr><td>Forma de pago</td><td><t t-out="doc._nds_payment_terms() or 'La indicada en el presupuesto; en su defecto, cada fase se factura al completarse'"/></td></tr>
+                            <tr><td>No incluye</td><td>Licencias de Odoo, alojamiento, soporte posterior y desarrollos a medida, que se rigen por sus propios contratos o presupuestos</td></tr>
+                        </table>
+
+                        <h4 class="nds-c-h">Cláusulas</h4>
+                        <h5>1. Objeto</h5>
+                        <p>NEXTA pondrá en marcha Odoo en la empresa de EL CLIENTE con el alcance descrito en el presupuesto:
+                            preparación de los entornos, configuración de los módulos acordados según sus procesos, carga de
+                            los datos de partida, formación de los usuarios y acompañamiento durante el arranque. La
+                            implantación se hace con Odoo estándar y lo más estándar posible: solo se desarrolla a medida lo
+                            imprescindible, porque cada desarrollo hay que mantenerlo y adaptarlo en cada cambio de
+                            versión.</p>
+
+                        <h5>2. Alcance y cambios</h5>
+                        <p>2.1. El precio es cerrado para el alcance descrito en el presupuesto. Lo que no figure en él queda
+                            fuera del alcance.</p>
+                        <p>2.2. Cualquier requisito nuevo o cambio sobre el alcance, incluidos los desarrollos a medida, las
+                            integraciones con otros sistemas, las áreas o empresas no previstas y las importaciones de datos
+                            adicionales, se presupuestará por separado, o se imputará a la bolsa de horas de EL CLIENTE si
+                            dispone de ella, siempre con su aprobación previa por escrito. Ningún trabajo fuera del alcance se
+                            ejecutará ni facturará sin esa aprobación.</p>
+                        <p>2.3. Si EL CLIENTE contrató antes un análisis o documento de consultoría de NEXTA para este
+                            proyecto, su importe se descuenta íntegro del precio de la implantación.</p>
+
+                        <h5>3. Fases y aceptación</h5>
+                        <p>3.1. El proyecto se organiza en cuatro fases: <b>inicio</b> (reunión de arranque, plan de trabajo y
+                            preparación de los entornos), <b>adaptación y formación</b> (configuración, carga de datos y
+                            formación de cada usuario en su parte), <b>estabilización</b> (primeras semanas de uso real con
+                            acompañamiento y correcciones) y <b>cierre</b> (revisión final y paso al soporte).</p>
+                        <p>3.2. La configuración se prepara y se prueba primero en el entorno de pruebas y pasa a producción
+                            cuando EL CLIENTE la valida. Al cerrar cada fase, EL CLIENTE comunicará su conformidad o las
+                            incidencias detectadas. Las incidencias que se ajusten al alcance descrito se corrigen sin
+                            coste.</p>
+                        <p>3.3. La fecha de inicio y el calendario se acuerdan tras la aceptación del presupuesto y dependen
+                            de que EL CLIENTE facilite a tiempo la información, los datos, los accesos y las validaciones
+                            necesarias.</p>
+
+                        <h5>4. Colaboración de EL CLIENTE</h5>
+                        <p>EL CLIENTE designará una persona de referencia con capacidad de decisión, facilitará los datos de
+                            partida en el formato acordado y será responsable de su exactitud, y pondrá a disposición de NEXTA
+                            a los usuarios para las sesiones de análisis, formación y validación. Si el proyecto se detiene más
+                            de treinta (30) días por causas ajenas a NEXTA, las Partes acordarán un nuevo calendario y NEXTA
+                            podrá facturar las fases ya realizadas.</p>
+
+                        <h5>5. Formación</h5>
+                        <p>La formación se imparte a cada persona en las tareas que va a hacer en Odoo, en sesiones
+                            presenciales o por videollamada. Las videollamadas no se graban; si conviene grabar alguna, NEXTA
+                            lo avisará antes y pedirá permiso a los asistentes.</p>
+
+                        <h5>6. Precio y pago</h5>
+                        <p>6.1. El precio es el indicado en las Condiciones Particulares, sin IVA, y se paga en la forma
+                            indicada en ellas. Salvo pacto distinto, cada fase se factura al completarse.</p>
+                        <p>6.2. Las licencias de Odoo, el alojamiento, el soporte posterior y cualquier herramienta, módulo de
+                            pago, suscripción o servicio de terceros no están incluidos. Si alguno fuera necesario, NEXTA lo
+                            comunicará antes y solo se contratará con la aprobación de EL CLIENTE.</p>
+
+                        <h5>7. Después de la implantación</h5>
+                        <p>Terminada la implantación, el soporte, las consultas, las nuevas formaciones, la consultoría y los
+                            desarrollos se prestan mediante el contrato de soporte o una bolsa de horas, según las necesidades
+                            de EL CLIENTE.</p>
+
+                        <h5>8. Propiedad intelectual</h5>
+                        <p>La propiedad intelectual de las configuraciones, los desarrollos y la documentación se rige por la
+                            cláusula 5 del Acuerdo de Confidencialidad, salvo que las condiciones particulares de este pedido
+                            digan otra cosa.</p>
+
+                        <t t-call="nds_sale_contract_sign.report_nds_contract_project_liability">
+                            <t t-set="n_resp" t-value="'9'"/>
+                        </t>
+
+                        <h5>10. Terminación</h5>
+                        <p>Cualquiera de las Partes podrá resolver este contrato si la otra incumple gravemente sus
+                            obligaciones, incluido el impago, y no lo subsana en los quince (15) días siguientes a su
+                            requerimiento escrito. En ese caso EL CLIENTE abonará las fases realizadas y NEXTA le entregará la
+                            configuración y la documentación de lo realizado.</p>
+
+                        <t t-call="nds_sale_contract_sign.report_nds_contract_project_final">
+                            <t t-set="n_conf" t-value="'11'"/>
+                            <t t-set="n_final" t-value="'12'"/>
+                        </t>
+                    </div>
+
+                    <!-- ===================================================================== -->
+                    <!-- CONTRATO DE DESARROLLO A MEDIDA                                          -->
+                    <!-- ===================================================================== -->
+                    <div t-if="part == 'development'" class="nds-c-doc">
+                        <t t-set="rows" t-value="doc._nds_project_rows('development')"/>
+                        <div class="nds-c-docnum">Documento <t t-out="roman"/></div>
+                        <h3 class="nds-c-title">Contrato de desarrollo a medida</h3>
+                        <p>En <t t-out="city"/>, a <t t-out="date_str"/>.</p>
+                        <t t-call="nds_sale_contract_sign.report_nds_contract_parties">
+                            <t t-set="client_label" t-value="'EL CLIENTE'"/>
+                        </t>
+                        <h4 class="nds-c-h">Exponen</h4>
+                        <p>I. Que EL CLIENTE utiliza Odoo y necesita una funcionalidad que Odoo no trae de serie para un
+                            proceso concreto de su empresa.</p>
+                        <p>II. Que las Partes han firmado, o firman junto con este contrato, un Acuerdo de Confidencialidad
+                            y su Anexo I de encargo del tratamiento (el «Acuerdo de Confidencialidad»), que se aplica a este
+                            contrato.</p>
+                        <p>III. Que EL CLIENTE ha aceptado el presupuesto <b t-out="doc.name"/> y desea encargar a NEXTA el
+                            desarrollo descrito en él conforme a las siguientes</p>
+
+                        <h4 class="nds-c-h">Condiciones particulares</h4>
+                        <table class="nds-c-table">
+                            <thead><tr><th>Desarrollo</th><th class="text-end">Importe</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="rows" t-as="row">
+                                    <td t-out="row['title']"/>
+                                    <td class="text-end"><t t-out="row['amount']" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/> + IVA</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table class="nds-c-kv">
+                            <tr><td>Alcance</td><td>La funcionalidad descrita en el presupuesto <t t-out="doc.name"/>, a precio cerrado</td></tr>
+                            <tr><td>Fases</td><td>Análisis y validación funcional, programación, pruebas en el entorno de pruebas y puesta en producción</td></tr>
+                            <tr><td>Forma de pago</td><td><t t-out="doc._nds_payment_terms() or 'La indicada en el presupuesto'"/></td></tr>
+                            <tr><td>Garantía</td><td>3 meses desde la puesta en producción</td></tr>
+                        </table>
+
+                        <h4 class="nds-c-h">Cláusulas</h4>
+                        <h5>1. Objeto</h5>
+                        <p>NEXTA programará para EL CLIENTE las funcionalidades descritas en el presupuesto, que Odoo no trae
+                            de serie y que su forma de trabajar requiere. Antes de programar, NEXTA comprobará si el estándar
+                            de Odoo ya lo resuelve y propondrá la solución más sencilla.</p>
+
+                        <h5>2. Alcance y cambios</h5>
+                        <p>2.1. El importe corresponde al alcance descrito en el presupuesto y se mantiene cerrado mientras
+                            ese alcance no varíe. Lo que no figure en él queda fuera del alcance.</p>
+                        <p>2.2. Cualquier requisito nuevo o cambio sobre el alcance se presupuestará por separado, o se
+                            imputará a la bolsa de horas de EL CLIENTE si dispone de ella, siempre con su aprobación previa
+                            por escrito.</p>
+
+                        <h5>3. Fases, pruebas y aceptación</h5>
+                        <p>3.1. El trabajo se organiza en cuatro fases: análisis y validación funcional con EL CLIENTE,
+                            programación, pruebas en el entorno de pruebas y puesta en producción.</p>
+                        <p>3.2. Antes de la puesta en producción, EL CLIENTE revisará el desarrollo en el entorno de pruebas y
+                            comunicará su conformidad o las incidencias detectadas. Las incidencias que se ajusten al alcance
+                            descrito se corrigen sin coste. El desarrollo pasa a producción cuando EL CLIENTE lo valida.</p>
+                        <p>3.3. La fecha de inicio y los plazos se acuerdan tras la aceptación del presupuesto y dependen de que
+                            EL CLIENTE facilite a tiempo la información, los datos de prueba, los accesos y las validaciones
+                            necesarias.</p>
+
+                        <h5>4. Precio y pago</h5>
+                        <p>El precio es el indicado en las Condiciones Particulares, sin IVA, y se paga en la forma indicada en
+                            ellas. Las licencias de Odoo, el alojamiento, el soporte y cualquier herramienta, módulo de pago o
+                            servicio de terceros no están incluidos; si alguno fuera necesario, NEXTA lo comunicará antes y
+                            solo se contratará con la aprobación de EL CLIENTE.</p>
+
+                        <h5>5. Garantía</h5>
+                        <p>5.1. NEXTA corregirá sin coste los errores de funcionamiento del desarrollo, respecto al alcance
+                            descrito, que EL CLIENTE comunique durante los tres (3) meses siguientes a su puesta en
+                            producción.</p>
+                        <p>5.2. La garantía no cubre los cambios de requisitos, el uso incorrecto, las modificaciones hechas
+                            por usuarios de EL CLIENTE o por terceros, ni las incidencias derivadas de actualizaciones de Odoo
+                            o de módulos de terceros.</p>
+
+                        <h5>6. Mantenimiento y versiones</h5>
+                        <p>Pasada la garantía, el mantenimiento del desarrollo se presta mediante el contrato de soporte o una
+                            bolsa de horas. La adaptación del desarrollo a nuevas versiones de Odoo no está incluida y se
+                            presupuestará dentro del proyecto de migración correspondiente: EL CLIENTE reconoce que cada
+                            desarrollo a medida debe revisarse y, en su caso, adaptarse en cada actualización de versión.</p>
+
+                        <h5>7. Propiedad intelectual</h5>
+                        <p>La propiedad intelectual del desarrollo se rige por la cláusula 5 del Acuerdo de Confidencialidad,
+                            salvo que las condiciones particulares de este pedido digan otra cosa. En todo caso, quedan
+                            excluidos los módulos estándar de Odoo, los de la comunidad OCA y de terceros, y las herramientas
+                            y componentes generales de NEXTA, que EL CLIENTE puede seguir utilizando sin limitación de tiempo
+                            en sus bases de datos de Odoo.</p>
+
+                        <t t-call="nds_sale_contract_sign.report_nds_contract_project_liability">
+                            <t t-set="n_resp" t-value="'8'"/>
+                        </t>
+
+                        <t t-call="nds_sale_contract_sign.report_nds_contract_project_final">
+                            <t t-set="n_conf" t-value="'9'"/>
+                            <t t-set="n_final" t-value="'10'"/>
+                        </t>
+                    </div>
+
+                    <!-- ===================================================================== -->
+                    <!-- CONTRATO DE BOLSA DE HORAS                                               -->
+                    <!-- ===================================================================== -->
+                    <div t-if="part == 'timepack'" class="nds-c-doc">
+                        <t t-set="rows" t-value="doc._nds_project_rows('timepack')"/>
+                        <div class="nds-c-docnum">Documento <t t-out="roman"/></div>
+                        <h3 class="nds-c-title">Contrato de bolsa de horas</h3>
+                        <p>En <t t-out="city"/>, a <t t-out="date_str"/>.</p>
+                        <t t-call="nds_sale_contract_sign.report_nds_contract_parties">
+                            <t t-set="client_label" t-value="'EL CLIENTE'"/>
+                        </t>
+                        <h4 class="nds-c-h">Exponen</h4>
+                        <p>I. Que EL CLIENTE utiliza Odoo y desea disponer de horas de NEXTA para seguir mejorándolo:
+                            ajustes, formación, nuevas funcionalidades o ayuda puntual.</p>
+                        <p>II. Que las Partes han firmado, o firman junto con este contrato, un Acuerdo de Confidencialidad
+                            y su Anexo I de encargo del tratamiento (el «Acuerdo de Confidencialidad»), que se aplica a este
+                            contrato.</p>
+                        <p>III. Que EL CLIENTE ha aceptado el presupuesto <b t-out="doc.name"/> y desea contratar la bolsa de
+                            horas conforme a las siguientes</p>
+
+                        <h4 class="nds-c-h">Condiciones particulares</h4>
+                        <table class="nds-c-table">
+                            <thead><tr><th>Bolsa</th><th class="text-end">Horas</th><th class="text-end">Precio por hora</th><th class="text-end">Importe</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="rows" t-as="row">
+                                    <td t-out="row['title']"/>
+                                    <td class="text-end"><t t-out="row['qty']" t-options='{"widget": "float", "precision": 2}'/></td>
+                                    <td class="text-end"><t t-out="row['unit']" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/></td>
+                                    <td class="text-end"><t t-out="row['amount']" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/> + IVA</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table class="nds-c-kv">
+                            <tr><td>Forma de pago</td><td><t t-out="doc._nds_payment_terms() or 'La bolsa se factura al confirmar el pedido'"/></td></tr>
+                            <tr><td>Validez</td><td>1 año desde la última solicitud de servicio</td></tr>
+                            <tr><td>Aviso de consumo</td><td>Al llegar al 80 % de las horas</td></tr>
+                            <tr><td>No incluye</td><td>Licencias de Odoo, alojamiento ni cuotas de soporte, que se rigen por sus propios contratos</td></tr>
+                        </table>
+
+                        <h4 class="nds-c-h">Cláusulas</h4>
+                        <h5>1. Objeto</h5>
+                        <p>NEXTA pone a disposición de EL CLIENTE las horas indicadas en las Condiciones Particulares, que EL
+                            CLIENTE podrá destinar a cualquiera de los servicios de NEXTA sobre Odoo: análisis de procesos,
+                            consultoría funcional, configuración, formación, programación a medida y soporte técnico, con un
+                            único precio por hora sea cual sea el perfil que intervenga.</p>
+
+                        <h5>2. Consumo de las horas</h5>
+                        <p>2.1. Las horas se consumen a medida que EL CLIENTE solicita servicios, por el tiempo real
+                            dedicado, en fracciones de quince (15) minutos, e incluyen el análisis, la configuración, el
+                            desarrollo, las pruebas, la documentación y la formación. El tiempo de desplazamiento a las
+                            oficinas de EL CLIENTE en la provincia de Castellón no se computa.</p>
+                        <p>2.2. Antes de empezar un trabajo de más de cuatro (4) horas, NEXTA comunicará a EL CLIENTE la
+                            estimación para su aprobación.</p>
+                        <p>2.3. NEXTA avisará a EL CLIENTE cuando haya consumido el 80 % de las horas, para que valore su
+                            renovación, y le facilitará el informe de las horas consumidas cuando lo pida o cuando la bolsa
+                            esté a punto de agotarse. Los trabajos que superen las horas disponibles se presupuestarán por
+                            separado.</p>
+
+                        <h5>3. Validez y reembolso</h5>
+                        <p>La bolsa tiene una validez de un (1) año desde la fecha de la última solicitud de servicio. Pasado
+                            ese plazo, las horas pendientes caducan. El importe de la bolsa no es reembolsable.</p>
+
+                        <h5>4. Forma de trabajo</h5>
+                        <p>4.1. Las solicitudes se tramitan por el canal de soporte habilitado para EL CLIENTE. Las consultas
+                            se atienden en un plazo de 24 a 48 horas laborables, y las incidencias que impidan la actividad
+                            diaria, a la mayor brevedad posible.</p>
+                        <p>4.2. Las reuniones, formaciones y trabajos se planifican de común acuerdo, según su complejidad y
+                            la disponibilidad de ambas Partes. Los plazos dependen también de que EL CLIENTE facilite a tiempo
+                            la información y los accesos necesarios.</p>
+                        <p>4.3. Los desarrollos se preparan y se prueban primero en el entorno de pruebas de EL CLIENTE y
+                            pasan a producción cuando EL CLIENTE los valida. Las videollamadas no se graban salvo aviso previo
+                            y con permiso de los asistentes.</p>
+
+                        <h5>5. Precio y pago</h5>
+                        <p>El precio es el indicado en las Condiciones Particulares, sin IVA, y se paga en la forma indicada en
+                            ellas. Cualquier herramienta, módulo de pago, suscripción o servicio de terceros que fuera
+                            necesario se facturará por separado, siempre con aviso previo de NEXTA y aprobación de EL
+                            CLIENTE.</p>
+
+                        <h5>6. Garantía de los desarrollos</h5>
+                        <p>NEXTA corregirá sin cargo a la bolsa los errores de funcionamiento de los desarrollos que realice,
+                            respecto a lo acordado, que EL CLIENTE comunique durante los tres (3) meses siguientes a su puesta
+                            en producción. Los trabajos para corregir incidencias causadas por un uso incorrecto o por
+                            modificaciones de usuarios de EL CLIENTE o de terceros se realizarán con cargo a la bolsa.</p>
+
+                        <h5>7. Propiedad intelectual</h5>
+                        <p>La propiedad intelectual de los desarrollos realizados con cargo a la bolsa se rige por la cláusula 5
+                            del Acuerdo de Confidencialidad, salvo que las condiciones particulares de este pedido digan otra
+                            cosa.</p>
+
+                        <t t-call="nds_sale_contract_sign.report_nds_contract_project_liability">
+                            <t t-set="n_resp" t-value="'8'"/>
+                        </t>
+
+                        <t t-call="nds_sale_contract_sign.report_nds_contract_project_final">
+                            <t t-set="n_conf" t-value="'9'"/>
+                            <t t-set="n_final" t-value="'10'"/>
+                        </t>
                     </div>
 
                     <!-- ===================================================================== -->
@@ -858,7 +1225,7 @@
 
                 <!-- Condiciones particulares del pedido (las escribe NextaDS al preparar la documentación) -->
                 <div t-if="doc._nds_has_particular()" class="nds-c-doc">
-                    <div class="nds-c-docnum">Documento <t t-out="romans[len(parts)] if len(parts) &lt; len(romans) else 'IV'"/></div>
+                    <div class="nds-c-docnum">Documento <t t-out="romans[len(parts)] if len(parts) &lt; len(romans) else ''"/></div>
                     <h3 class="nds-c-title">Condiciones particulares</h3>
                     <div class="nds-c-subtitle">del pedido <t t-out="doc.name"/></div>
                     <p>Las Partes acuerdan además las condiciones siguientes, que completan los documentos anteriores

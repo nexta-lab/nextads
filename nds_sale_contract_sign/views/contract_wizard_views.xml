@@ -15,6 +15,9 @@
                         <field name="include_nda"/>
                         <field name="nda_signed_on" string="Confidencialidad firmada el" readonly="1"
                                invisible="not nda_signed_on"/>
+                        <field name="include_implementation"/>
+                        <field name="include_development"/>
+                        <field name="include_timepack"/>
                         <field name="include_hosting"/>
                         <field name="include_support"/>
                         <field name="include_sepa"/>

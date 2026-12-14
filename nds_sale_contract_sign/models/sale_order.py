@@ -20,8 +20,13 @@ DOC_TITLES = {
     'nda': "Acuerdo de confidencialidad y contrato de encargo del tratamiento (Anexo I)",
     'hosting': "Contrato de servidor y copias de seguridad",
     'support': "Contrato de soporte, mantenimiento y mejoras de Odoo",
+    'implementation': "Contrato de implantación de Odoo",
+    'timepack': "Contrato de bolsa de horas",
+    'development': "Contrato de desarrollo a medida",
     'sepa': "Orden de domiciliación de adeudo directo SEPA",
 }
+# Contratos del cuerpo del documento, en el orden en que se presentan
+BODY_PARTS = ('nda', 'implementation', 'development', 'timepack', 'hosting', 'support')
 
 
 class SaleOrder(models.Model):
@@ -72,10 +77,9 @@ class SaleOrder(models.Model):
         parts = []
         if not client.nds_nda_signed_on:
             parts.append('nda')
-        if self._nds_contract_lines('hosting'):
-            parts.append('hosting')
-        if self._nds_contract_lines('support'):
-            parts.append('support')
+        for contract_type in BODY_PARTS[1:]:
+            if self._nds_contract_lines(contract_type):
+                parts.append(contract_type)
         if self._nds_is_recurring() and not client._nds_has_active_mandate():
             parts.append('sepa')
         return parts
@@ -87,7 +91,7 @@ class SaleOrder(models.Model):
             parts = self.env.context['nds_parts']
         else:
             parts = json.loads(self.nds_contract_parts) if self.nds_contract_parts else self._nds_contract_parts()
-        return [p for p in parts if p in ('nda', 'hosting', 'support')]
+        return [p for p in BODY_PARTS if p in parts]
 
     def _nds_has_particular(self):
         self.ensure_one()
@@ -110,6 +114,30 @@ class SaleOrder(models.Model):
     def _nds_line_title(self, line):
         """Título de la línea tal y como se presenta al cliente (sin «(horas)»)."""
         return self._nds_line_parts(line)[0]
+
+    def _nds_project_rows(self, contract_type):
+        """Filas de los contratos de proyecto. Implantación y desarrollo: solo el importe de cada
+        bloque, sin horas. Bolsa de horas: horas contratadas y precio por hora."""
+        self.ensure_one()
+        rows = []
+        for line in self._nds_contract_lines(contract_type):
+            subtotal = line.price_subtotal
+            if contract_type == 'timepack':
+                rows.append({'title': self._nds_line_title(line), 'qty': line.product_uom_qty,
+                             'unit': line.price_unit, 'amount': subtotal})
+            else:
+                rows.append({'title': self._nds_line_title(line), 'amount': subtotal})
+        return rows
+
+    def _nds_project_total(self, contract_type):
+        self.ensure_one()
+        return sum(row['amount'] for row in self._nds_project_rows(contract_type))
+
+    def _nds_payment_terms(self):
+        """Forma de pago tal y como figura en el presupuesto, si tiene plazos de pago."""
+        self.ensure_one()
+        term = self.payment_term_id
+        return term.name if term else False
 
     def _nds_line_period(self, line):
         if 'plan_id' in self._fields and self.plan_id and line.product_id.recurring_invoice:
@@ -134,7 +162,7 @@ class SaleOrder(models.Model):
         attachments = attachments if attachments is not None else self.nds_contract_attachment_ids
         pdfs, items, titles = [], [], []
         pages = 0
-        body_parts = [p for p in parts if p in ('nda', 'hosting', 'support')]
+        body_parts = [p for p in BODY_PARTS if p in parts]
         if body_parts or self._nds_has_particular():
             extra_titles = [a.name.rsplit('.', 1)[0] for a in attachments]
             body = self.env['ir.actions.report'].sudo().with_context(

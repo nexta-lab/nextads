@@ -58,6 +58,8 @@ $nds-gutter: 7mm;         // 11 + 7 = 18 mm de margen lateral, como el resto del
         letter-spacing: 0.16em;
         line-height: 9mm;
         white-space: nowrap;
+        // wkhtmltopdf recorta el último carácter de la cabecera: margen de seguridad a la derecha
+        padding-right: 3mm;
     }
 }
 

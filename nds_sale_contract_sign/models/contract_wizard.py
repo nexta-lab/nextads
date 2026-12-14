@@ -121,7 +121,9 @@ class NdsContractWizard(models.TransientModel):
         parts, (pdf, items, _titles) = self._nds_build()
         template = self.order_id._nds_create_sign_template(pdf, items, parts)
         if hasattr(template, 'go_to_custom_template'):
-            return template.go_to_custom_template()
+            action = template.go_to_custom_template()
+            action['name'] = _("Documentación de %s", self.order_id.name)
+            return action
         return {
             'type': 'ir.actions.act_window',
             'res_model': 'sign.template',

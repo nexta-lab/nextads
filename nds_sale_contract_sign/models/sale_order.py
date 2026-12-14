@@ -136,7 +136,9 @@ class SaleOrder(models.Model):
         pages = 0
         body_parts = [p for p in parts if p in ('nda', 'hosting', 'support')]
         if body_parts or self._nds_has_particular():
-            body = self.env['ir.actions.report'].sudo().with_context(nds_parts=parts)._render_qweb_pdf(
+            extra_titles = [a.name.rsplit('.', 1)[0] for a in attachments]
+            body = self.env['ir.actions.report'].sudo().with_context(
+                nds_parts=parts, nds_extra_titles=extra_titles)._render_qweb_pdf(
                 'nds_sale_contract_sign.action_report_nds_contract', self.ids)[0]
             pdfs.append(body)
             pages += len(PdfFileReader(io.BytesIO(body), strict=False).pages)

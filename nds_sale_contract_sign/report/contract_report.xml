@@ -754,7 +754,7 @@
                         <table class="nds-c-kv">
                             <tr><td>Forma de pago</td><td><t t-out="doc._nds_payment_terms() or 'La bolsa se factura al confirmar el pedido'"/></td></tr>
                             <tr><td>Validez</td><td>1 año desde la última solicitud de servicio</td></tr>
-                            <tr><td>Aviso de consumo</td><td>Al llegar al 80 % de las horas</td></tr>
+                            <tr><td>Control de consumo</td><td>Informe al menos mensual y aviso cuando la bolsa esté a punto de agotarse</td></tr>
                             <tr><td>No incluye</td><td>Licencias de Odoo, alojamiento ni cuotas de soporte, que se rigen por sus propios contratos</td></tr>
                         </table>
 
@@ -767,15 +767,13 @@
 
                         <h5>2. Consumo de las horas</h5>
                         <p>2.1. Las horas se consumen a medida que EL CLIENTE solicita servicios, por el tiempo real
-                            dedicado, en fracciones de quince (15) minutos, e incluyen el análisis, la configuración, el
-                            desarrollo, las pruebas, la documentación y la formación. El tiempo de desplazamiento a las
-                            oficinas de EL CLIENTE en la provincia de Castellón no se computa.</p>
+                            dedicado, e incluyen el análisis, la configuración, el desarrollo, las pruebas, la documentación
+                            y la formación.</p>
                         <p>2.2. Antes de empezar un trabajo de más de cuatro (4) horas, NEXTA comunicará a EL CLIENTE la
                             estimación para su aprobación.</p>
-                        <p>2.3. NEXTA avisará a EL CLIENTE cuando haya consumido el 80 % de las horas, para que valore su
-                            renovación, y le facilitará el informe de las horas consumidas cuando lo pida o cuando la bolsa
-                            esté a punto de agotarse. Los trabajos que superen las horas disponibles se presupuestarán por
-                            separado.</p>
+                        <p>2.3. NEXTA facilitará a EL CLIENTE un informe periódico de las horas consumidas, al menos una
+                            vez al mes y siempre que lo pida, y le avisará cuando la bolsa esté a punto de agotarse. Los
+                            trabajos que superen las horas disponibles se presupuestarán por separado.</p>
 
                         <h5>3. Validez y reembolso</h5>
                         <p>La bolsa tiene una validez de un (1) año desde la fecha de la última solicitud de servicio. Pasado

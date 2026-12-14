@@ -523,6 +523,10 @@
                                     <td t-out="row['title']"/>
                                     <td class="text-end"><t t-out="row['amount']" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/> + IVA</td>
                                 </tr>
+                                <tr t-if="len(rows) &gt; 1" class="nds-c-total">
+                                    <td><b>Total</b></td>
+                                    <td class="text-end"><b><t t-out="sum(r['amount'] for r in rows)" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/> + IVA</b></td>
+                                </tr>
                             </tbody>
                         </table>
                         <table class="nds-c-kv">
@@ -638,6 +642,10 @@
                                     <td t-out="row['title']"/>
                                     <td class="text-end"><t t-out="row['amount']" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/> + IVA</td>
                                 </tr>
+                                <tr t-if="len(rows) &gt; 1" class="nds-c-total">
+                                    <td><b>Total</b></td>
+                                    <td class="text-end"><b><t t-out="sum(r['amount'] for r in rows)" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/> + IVA</b></td>
+                                </tr>
                             </tbody>
                         </table>
                         <table class="nds-c-kv">
@@ -736,6 +744,10 @@
                                     <td class="text-end"><t t-out="row['qty']" t-options='{"widget": "float", "precision": 2}'/></td>
                                     <td class="text-end"><t t-out="row['unit']" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/></td>
                                     <td class="text-end"><t t-out="row['amount']" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/> + IVA</td>
+                                </tr>
+                                <tr t-if="len(rows) &gt; 1" class="nds-c-total">
+                                    <td colspan="3"><b>Total</b></td>
+                                    <td class="text-end"><b><t t-out="sum(r['amount'] for r in rows)" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/> + IVA</b></td>
                                 </tr>
                             </tbody>
                         </table>

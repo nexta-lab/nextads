@@ -3,6 +3,7 @@ import base64
 import io
 import json
 import logging
+import re
 
 from markupsafe import Markup, escape
 
@@ -122,11 +123,14 @@ class SaleOrder(models.Model):
         rows = []
         for line in self._nds_contract_lines(contract_type):
             subtotal = line.price_subtotal
+            # El título acaba a veces en «Incluye:», que introduce el desglose del presupuesto
+            title = re.sub(r'[\s.,;:]*\bIncluye\s*:?\s*$', '', self._nds_line_title(line) or '', flags=re.I)
+            title = title.strip() or line.product_id.display_name
             if contract_type == 'timepack':
-                rows.append({'title': self._nds_line_title(line), 'qty': line.product_uom_qty,
+                rows.append({'title': title, 'qty': line.product_uom_qty,
                              'unit': line.price_unit, 'amount': subtotal})
             else:
-                rows.append({'title': self._nds_line_title(line), 'amount': subtotal})
+                rows.append({'title': title, 'amount': subtotal})
         return rows
 
     def _nds_project_total(self, contract_type):
@@ -137,7 +141,10 @@ class SaleOrder(models.Model):
         """Forma de pago tal y como figura en el presupuesto, si tiene plazos de pago."""
         self.ensure_one()
         term = self.payment_term_id
-        return term.name if term else False
+        if not term:
+            return False
+        name = term.name.strip()
+        return name.capitalize() if name.isupper() else name
 
     def _nds_line_period(self, line):
         if 'plan_id' in self._fields and self.plan_id and line.product_id.recurring_invoice:

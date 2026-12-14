@@ -8,6 +8,7 @@ from markupsafe import Markup, escape
 
 from odoo import Command, _, api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools import is_html_empty
 from odoo.tools.pdf import PdfFileReader, merge_pdf
 
 _logger = logging.getLogger(__name__)
@@ -28,10 +29,20 @@ class SaleOrder(models.Model):
 
     nds_contract_auto = fields.Boolean(
         string="Enviar documentación al aceptar",
-        default=True,
-        help="Al aceptar y firmar el presupuesto en el portal, se envía para firmar la documentación "
-             "que corresponda (acuerdo de confidencialidad, contratos y orden SEPA).",
+        default=False,
+        help="Marcado: al aceptar y firmar el presupuesto en el portal, se envía sola la documentación "
+             "que corresponda. Desmarcado (lo normal): una vez aceptado, se prepara y se revisa con el "
+             "botón «Preparar documentación» antes de enviarla.",
     )
+    nds_contract_particular = fields.Html(
+        string="Condiciones particulares", copy=False, sanitize=True,
+        help="Lo que hay que concretar para este cliente. Va en la documentación, en un apartado propio "
+             "que firman las dos partes junto con el resto.")
+    nds_contract_attachment_ids = fields.Many2many(
+        'ir.attachment', 'nds_sale_order_contract_attachment_rel', 'order_id', 'attachment_id',
+        string="Otros documentos para firmar", copy=False,
+        help="PDF que se añaden a la documentación (un contrato de implantación, un acuerdo…). "
+             "Se firman en la misma página de firmas.")
     nds_sign_request_id = fields.Many2one(
         'sign.request', string="Documentación para firmar", copy=False, readonly=True, index='btree_not_null')
     nds_sign_state = fields.Selection(related='nds_sign_request_id.state', string="Estado de la firma")
@@ -72,8 +83,15 @@ class SaleOrder(models.Model):
     def _nds_report_parts(self):
         """Documentos del cuerpo del contrato (sin SEPA). Si ya se envió, los que se enviaron."""
         self.ensure_one()
-        parts = json.loads(self.nds_contract_parts) if self.nds_contract_parts else self._nds_contract_parts()
+        if self.env.context.get('nds_parts') is not None:
+            parts = self.env.context['nds_parts']
+        else:
+            parts = json.loads(self.nds_contract_parts) if self.nds_contract_parts else self._nds_contract_parts()
         return [p for p in parts if p in ('nda', 'hosting', 'support')]
+
+    def _nds_has_particular(self):
+        self.ensure_one()
+        return not is_html_empty(self.nds_contract_particular)
 
     # ------------------------------------------------------------------ textos auxiliares
     @api.model
@@ -107,18 +125,32 @@ class SaleOrder(models.Model):
         return ''.join(ch for ch in ref if ch.isalnum() or ch in '+/-')[:35]
 
     # ------------------------------------------------------------------ PDF y solicitud de firma
-    def _nds_build_contract_pdf(self, parts):
-        """PDF único con los documentos y la lista de campos de Firma (con su página)."""
+    def _nds_build_contract_pdf(self, parts, attachments=None):
+        """PDF único con los documentos y la lista de campos de Firma (con su página).
+
+        Orden: contratos generados (con las condiciones particulares), otros documentos adjuntos,
+        página de firmas de todo lo anterior y, al final, la orden SEPA."""
         self.ensure_one()
+        attachments = attachments if attachments is not None else self.nds_contract_attachment_ids
         pdfs, items, titles = [], [], []
         pages = 0
         body_parts = [p for p in parts if p in ('nda', 'hosting', 'support')]
-        if body_parts:
-            body = self.env['ir.actions.report'].sudo()._render_qweb_pdf(
+        if body_parts or self._nds_has_particular():
+            body = self.env['ir.actions.report'].sudo().with_context(nds_parts=parts)._render_qweb_pdf(
                 'nds_sale_contract_sign.action_report_nds_contract', self.ids)[0]
             pdfs.append(body)
             pages += len(PdfFileReader(io.BytesIO(body), strict=False).pages)
             titles = [DOC_TITLES[p] for p in body_parts]
+            if self._nds_has_particular():
+                titles.append("Condiciones particulares de %s" % self.name)
+        for attachment in attachments:
+            if attachment.mimetype != 'application/pdf':
+                raise UserError(_("«%s» no es un PDF: solo se pueden añadir documentos en PDF.", attachment.name))
+            data = base64.b64decode(attachment.sudo().datas)
+            pdfs.append(data)
+            pages += len(PdfFileReader(io.BytesIO(data), strict=False).pages)
+            titles.append(attachment.name.rsplit('.', 1)[0])
+        if titles:
             sig_pdf, sig_items = self.env['nds.contract.pdf']._signature_page(self, titles)
             pdfs.append(sig_pdf)
             pages += 1
@@ -129,6 +161,8 @@ class SaleOrder(models.Model):
             pages += 1
             items += [dict(item, page=pages) for item in sepa_items]
             titles.append(DOC_TITLES['sepa'])
+        if not pdfs:
+            raise UserError(_("No hay ningún documento elegido."))
         pdf = pdfs[0] if len(pdfs) == 1 else merge_pdf(pdfs)
         return pdf, items, titles
 
@@ -151,19 +185,10 @@ class SaleOrder(models.Model):
             raise UserError(_("Falta configuración de la app Firma: %s", ', '.join(missing)))
         return roles, types
 
-    def _nds_create_sign_request(self, pdf, items, titles, parts):
+    def _nds_create_sign_template(self, pdf, items, parts):
+        """Plantilla de Firma con el PDF y sus campos, ligada al pedido."""
         self.ensure_one()
-        company = self.company_id
-        signer = self.partner_id
-        if not signer.email:
-            raise UserError(_("El cliente del presupuesto (%s) no tiene correo electrónico: "
-                              "no se le puede enviar la documentación para firmar.", signer.display_name))
         roles, types = self._nds_sign_refs()
-        needs_company = any(item['role'] == 'company' for item in items)
-        company_user = company.nds_contract_signer_id or self.user_id
-        if needs_company and not company_user.partner_id.email:
-            raise UserError(_("Falta el firmante de la empresa (Ajustes de Ventas › Contratos)."))
-
         filename = "%s - Documentación para firmar.pdf" % self.name
         attachment = self.env['ir.attachment'].sudo().create({
             'name': filename,
@@ -191,6 +216,22 @@ class SaleOrder(models.Model):
                 vals['placeholder'] = item['name']
             item_vals.append(vals)
         self.env['sign.item'].sudo().create(item_vals)
+        template.write({'nds_sale_order_id': self.id, 'nds_contract_parts': json.dumps(parts)})
+        return template
+
+    def _nds_create_sign_request(self, pdf, items, titles, parts):
+        self.ensure_one()
+        company = self.company_id
+        signer = self.partner_id
+        if not signer.email:
+            raise UserError(_("El cliente del presupuesto (%s) no tiene correo electrónico: "
+                              "no se le puede enviar la documentación para firmar.", signer.display_name))
+        roles, types = self._nds_sign_refs()
+        needs_company = any(item['role'] == 'company' for item in items)
+        company_user = company.nds_contract_signer_id or self.user_id
+        if needs_company and not company_user.partner_id.email:
+            raise UserError(_("Falta el firmante de la empresa (Ajustes de Ventas › Contratos)."))
+        template = self._nds_create_sign_template(pdf, items, parts)
 
         request_items = [Command.create({
             'partner_id': signer.id,
@@ -216,7 +257,7 @@ class SaleOrder(models.Model):
         if 'message' in Request._fields:
             vals['message'] = Markup("<p>%s</p>") % "Documentación del pedido %s: %s." % (
                 self.name, ', '.join(t.lower() for t in titles))
-        request = Request.with_context(no_sign_mail=True).create(vals)
+        request = Request.with_context(no_sign_mail=True, nds_from_order=True).create(vals)
         self.write({
             'nds_sign_request_id': request.id,
             'nds_contract_parts': json.dumps(parts),
@@ -265,13 +306,14 @@ class SaleOrder(models.Model):
             partner_ids=self.partner_id.ids,
         )
 
-    def _nds_send_contract(self):
+    def _nds_send_contract(self, parts=None, attachments=None):
         """Prepara y envía la documentación. Devuelve la solicitud de firma o False si no hay nada."""
         self.ensure_one()
-        parts = self._nds_contract_parts()
-        if not parts:
+        parts = self._nds_contract_parts() if parts is None else parts
+        attachments = self.nds_contract_attachment_ids if attachments is None else attachments
+        if not parts and not attachments and not self._nds_has_particular():
             return False
-        pdf, items, titles = self._nds_build_contract_pdf(parts)
+        pdf, items, titles = self._nds_build_contract_pdf(parts, attachments)
         self._nds_create_sign_request(pdf, items, titles, parts)
         self._nds_post_sign_message(titles)
         return self.nds_sign_request_id
@@ -321,6 +363,16 @@ class SaleOrder(models.Model):
                 'next': {'type': 'ir.actions.act_window_close'},
             },
         }
+
+    def action_nds_prepare_contract(self):
+        """Asistente para elegir, revisar y enviar la documentación del pedido."""
+        self.ensure_one()
+        if self.nds_sign_request_id and self.nds_sign_request_id.state in ('sent', 'signed'):
+            raise UserError(_("Este pedido ya tiene documentación enviada (%s). Si hay que rehacerla, "
+                              "cancelad antes esa solicitud en Firma.",
+                              self.nds_sign_request_id.reference or self.nds_sign_request_id.display_name))
+        wizard = self.env['nds.contract.wizard'].create({'order_id': self.id})
+        return wizard._nds_reopen()
 
     def action_nds_open_sign_request(self):
         self.ensure_one()

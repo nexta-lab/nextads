@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="nds_contract_wizard_form" model="ir.ui.view">
+        <field name="name">nds.contract.wizard.form</field>
+        <field name="model">nds.contract.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Preparar documentación">
+                <div class="text-muted mb-2">
+                    Elegid qué se envía, revisadlo con «Vista previa» y enviadlo cuando esté bien.
+                    Todo se firma en la misma página de firmas; la orden SEPA va al final.
+                </div>
+                <div class="text-muted small mb-3"><field name="hint" nolabel="1"/></div>
+                <group>
+                    <group string="Documentos de NextaDS">
+                        <field name="include_nda"/>
+                        <field name="nda_signed_on" string="Confidencialidad firmada el" readonly="1"
+                               invisible="not nda_signed_on"/>
+                        <field name="include_hosting"/>
+                        <field name="include_support"/>
+                        <field name="include_sepa"/>
+                    </group>
+                    <group string="Otros documentos">
+                        <field name="attachment_ids" widget="many2many_binary" nolabel="1" colspan="2"/>
+                        <div class="text-muted small" colspan="2">
+                            PDF que se firman junto con el resto: contrato de implantación, de bolsa de horas,
+                            de desarrollo a medida, un acuerdo propio…
+                        </div>
+                    </group>
+                </group>
+                <group string="Condiciones particulares">
+                    <field name="particular" nolabel="1" colspan="2"
+                           placeholder="Lo que haya que concretar con este cliente (alcance, plazos, forma de pago, propiedad del código…). Si se deja vacío, no sale."/>
+                </group>
+                <group string="Vista previa" invisible="not preview_pdf">
+                    <field name="preview_name" invisible="1"/>
+                    <field name="preview_pdf" widget="pdf_viewer" nolabel="1" colspan="2" filename="preview_name"/>
+                </group>
+                <footer>
+                    <button name="action_preview" type="object" string="Vista previa" class="btn-secondary"
+                            icon="fa-eye"/>
+                    <button name="action_send" type="object" string="Enviar para firmar" class="btn-primary"
+                            confirm="Se enviará al cliente el enlace para firmar estos documentos (le llega por correo desde el historial del pedido). ¿Continuar?"/>
+                    <button name="action_open_in_sign" type="object" string="Abrir en Firma" class="btn-secondary"
+                            help="Para mover o añadir campos de firma y enviarlo desde la app Firma"/>
+                    <button string="Cerrar" special="cancel" class="btn-link"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

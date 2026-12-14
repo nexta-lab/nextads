@@ -6,10 +6,10 @@
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
-                <button name="action_nds_send_contract" type="object"
-                        string="Enviar documentación para firmar"
+                <button name="action_nds_prepare_contract" type="object" class="btn-primary"
+                        string="Preparar documentación"
                         invisible="state != 'sale' or nds_sign_state in ('sent', 'signed')"
-                        confirm="Se generará la documentación que corresponda (acuerdo de confidencialidad, contratos y orden SEPA) y se publicará el enlace para firmar en el historial del pedido, que le llega al cliente por correo. ¿Continuar?"/>
+                        help="Elegir los contratos y documentos, revisarlos y enviarlos para firmar"/>
             </xpath>
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_nds_open_sign_request" type="object" class="oe_stat_button"
@@ -26,6 +26,8 @@
                 <group string="Documentación al aceptar">
                     <field name="nds_contract_auto"/>
                     <field name="nds_sign_request_id" invisible="not nds_sign_request_id"/>
+                    <field name="nds_contract_attachment_ids" widget="many2many_binary"
+                           invisible="not nds_contract_attachment_ids"/>
                 </group>
             </xpath>
         </field>

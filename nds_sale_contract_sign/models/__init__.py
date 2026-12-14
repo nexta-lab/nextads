@@ -6,3 +6,5 @@ from . import product_template
 from . import contract_pdf
 from . import sale_order
 from . import sign_request
+from . import sign_template
+from . import contract_wizard

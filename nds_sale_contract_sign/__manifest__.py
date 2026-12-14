@@ -28,7 +28,7 @@ También se puede enviar a mano con el botón «Enviar documentación para firma
     'website': "https://www.nextads.es",
     'license': "LGPL-3",
     'category': 'Sales/Sales',
-    'version': '18.0.1.0.3',
+    'version': '18.0.1.1.0',
     'depends': [
         'nds_sale_quote_report',
         'sale_subscription',
@@ -36,11 +36,13 @@ También se puede enviar a mano con el botón «Enviar documentación para firma
         'sign',
     ],
     'data': [
+        'security/ir.model.access.csv',
         'data/company_data.xml',
         'report/contract_report.xml',
         'views/product_views.xml',
         'views/res_config_settings_views.xml',
         'views/sale_order_views.xml',
+        'views/contract_wizard_views.xml',
         'views/sale_portal_templates.xml',
     ],
     'assets': {

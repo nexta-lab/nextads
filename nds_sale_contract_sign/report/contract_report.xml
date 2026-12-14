@@ -50,7 +50,7 @@
         <t t-set="date_str" t-value="doc._nds_contract_date_str()"/>
         <t t-set="city" t-value="company.nds_contract_city or company.city"/>
         <t t-set="support_email" t-value="company.nds_contract_support_email or company.email"/>
-        <t t-set="romans" t-value="['I', 'II', 'III']"/>
+        <t t-set="romans" t-value="['I', 'II', 'III', 'IV']"/>
         <t t-set="nds_header_tag" t-value="'Documentación · %s' % doc.name"/>
         <t t-call="nds_sale_quote_report.external_layout_nds">
             <div class="page nds-contract">
@@ -71,6 +71,10 @@
                             <t t-if="part == 'hosting'">Contrato de servidor y copias de seguridad</t>
                             <t t-if="part == 'support'">Contrato de soporte, mantenimiento y mejoras de Odoo</t>
                         </td>
+                    </tr>
+                    <tr t-if="doc._nds_has_particular()">
+                        <td class="nds-c-index-n" t-out="romans[len(parts)] if len(parts) &lt; len(romans) else 'IV'"/>
+                        <td>Condiciones particulares de este pedido</td>
                     </tr>
                 </table>
 
@@ -846,6 +850,17 @@
                             renuncia a cualquier otro fuero, a los Juzgados y Tribunales de Castellón de la Plana.</p>
                     </div>
                 </t>
+
+                <!-- Condiciones particulares del pedido (las escribe NextaDS al preparar la documentación) -->
+                <div t-if="doc._nds_has_particular()" class="nds-c-doc">
+                    <div class="nds-c-docnum">Documento <t t-out="romans[len(parts)] if len(parts) &lt; len(romans) else 'IV'"/></div>
+                    <h3 class="nds-c-title">Condiciones particulares</h3>
+                    <div class="nds-c-subtitle">del pedido <t t-out="doc.name"/></div>
+                    <p>Las Partes acuerdan además las condiciones siguientes, que completan los documentos anteriores
+                        y el presupuesto <t t-out="doc.name"/>. En lo que las contradigan, prevalecen estas condiciones
+                        particulares, salvo en protección de datos, donde prevalece el Anexo I.</p>
+                    <div class="nds-c-particular" t-out="doc.nds_contract_particular"/>
+                </div>
             </div>
         </t>
     </template>

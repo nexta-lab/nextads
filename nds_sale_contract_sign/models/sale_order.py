@@ -331,7 +331,7 @@ class SaleOrder(models.Model):
             "<p>Gracias por aceptar el presupuesto. Para empezar, falta firmar esta documentación:</p>"
             "<ul>%s</ul>"
             "<p><a href=\"%s\" style=\"display:inline-block;padding:10px 18px;border-radius:6px;"
-            "background:#AF5894;color:#ffffff;text-decoration:none;font-weight:600\">Revisar y firmar</a></p>"
+            "background-color:#AF5894;color:#ffffff;text-decoration:none;font-weight:600\">Revisar y firmar</a></p>"
             "<p>Se firma en línea, sin imprimir nada. Si tenéis cualquier duda, respondednos aquí mismo.</p>"
         ) % (docs, url)
         author = (self.user_id or self.env.user).partner_id
@@ -430,7 +430,7 @@ class SaleOrder(models.Model):
     def _nds_sign_button(self, url):
         return Markup(
             "<a href=\"%s\" style=\"display:inline-block;padding:10px 18px;border-radius:6px;"
-            "background:#AF5894;color:#ffffff;text-decoration:none;font-weight:600\">Revisar y firmar</a>"
+            "background-color:#AF5894;color:#ffffff;text-decoration:none;font-weight:600\">Revisar y firmar</a>"
         ) % url
 
     def action_nds_open_sign_request(self):

@@ -6,45 +6,77 @@
         <field name="arch" type="xml">
             <form string="Preparar documentación">
                 <div class="text-muted mb-2">
-                    Elegid qué se envía, revisadlo con «Vista previa» y enviadlo cuando esté bien.
-                    Todo se firma en la misma página de firmas; la orden SEPA va al final.
+                    Elegid qué se envía al cliente y pulsad «Preparar correo»: se abre el correo con todo
+                    adjunto para revisarlo antes de enviarlo. Nada sale hasta que pulséis «Enviar» en el correo.
                 </div>
-                <div class="text-muted small mb-3"><field name="hint" nolabel="1"/></div>
-                <group>
-                    <group string="Documentos de NextaDS">
-                        <field name="include_nda"/>
-                        <field name="nda_signed_on" string="Confidencialidad firmada el" readonly="1"
-                               invisible="not nda_signed_on"/>
-                        <field name="include_implementation"/>
-                        <field name="include_development"/>
-                        <field name="include_timepack"/>
-                        <field name="include_hosting"/>
-                        <field name="include_support"/>
-                        <field name="include_sepa"/>
+                <field name="has_active_sign" invisible="1"/>
+                <field name="available_invoice_ids" invisible="1"/>
+                <div class="alert alert-info py-2" role="status" invisible="not has_active_sign">
+                    Este pedido ya tiene documentación enviada para firmar. Podéis mandar facturas y otros
+                    adjuntos, o la documentación en PDF.
+                </div>
+
+                <group string="1 · Documentación">
+                    <field name="doc_mode" widget="radio" options="{'horizontal': true}" nolabel="1" colspan="2"/>
+                </group>
+                <div invisible="doc_mode == 'none'">
+                    <div class="text-muted small mb-2"><field name="hint" nolabel="1"/></div>
+                    <group>
+                        <group string="Documentos de NextaDS">
+                            <field name="include_nda"/>
+                            <field name="nda_signed_on" string="Confidencialidad firmada el" readonly="1"
+                                   invisible="not nda_signed_on"/>
+                            <field name="include_implementation"/>
+                            <field name="include_development"/>
+                            <field name="include_timepack"/>
+                            <field name="include_hosting"/>
+                            <field name="include_support"/>
+                            <field name="include_sepa"/>
+                        </group>
+                        <group string="Otros documentos del mismo PDF">
+                            <field name="attachment_ids" widget="many2many_binary" nolabel="1" colspan="2"/>
+                            <div class="text-muted small" colspan="2">
+                                PDF que van dentro de la documentación (y se firman con ella si se envía para
+                                firmar): un acuerdo propio, un anexo técnico…
+                            </div>
+                        </group>
                     </group>
-                    <group string="Otros documentos">
-                        <field name="attachment_ids" widget="many2many_binary" nolabel="1" colspan="2"/>
+                    <group string="Condiciones particulares">
+                        <field name="particular" nolabel="1" colspan="2"
+                               placeholder="Lo que haya que concretar con este cliente (alcance, plazos, forma de pago, propiedad del código…). Si se deja vacío, no sale."/>
+                    </group>
+                </div>
+
+                <group>
+                    <group string="2 · Facturas">
+                        <field name="invoice_ids" widget="many2many_tags" nolabel="1" colspan="2"
+                               domain="[('id', 'in', available_invoice_ids)]"
+                               options="{'no_create': true}"
+                               placeholder="Facturas validadas del pedido"/>
+                        <div class="text-muted small" colspan="2" invisible="not invoice_hint">
+                            <field name="invoice_hint" nolabel="1"/>
+                        </div>
+                    </group>
+                    <group string="3 · Otros adjuntos (sin firma)">
+                        <field name="extra_attachment_ids" widget="many2many_binary" nolabel="1" colspan="2"/>
                         <div class="text-muted small" colspan="2">
-                            PDF que se firman junto con el resto: contrato de implantación, de bolsa de horas,
-                            de desarrollo a medida, un acuerdo propio…
+                            Van sueltos en el correo: una presentación, una guía, un justificante…
                         </div>
                     </group>
                 </group>
-                <group string="Condiciones particulares">
-                    <field name="particular" nolabel="1" colspan="2"
-                           placeholder="Lo que haya que concretar con este cliente (alcance, plazos, forma de pago, propiedad del código…). Si se deja vacío, no sale."/>
-                </group>
-                <group string="Vista previa" invisible="not preview_pdf">
+
+                <group string="Vista previa de la documentación" invisible="not preview_pdf">
                     <field name="preview_name" invisible="1"/>
                     <field name="preview_pdf" widget="pdf_viewer" nolabel="1" colspan="2" filename="preview_name"/>
                 </group>
                 <footer>
+                    <button name="action_compose" type="object" string="Preparar correo" class="btn-primary"
+                            icon="fa-envelope"/>
                     <button name="action_preview" type="object" string="Vista previa" class="btn-secondary"
-                            icon="fa-eye"/>
-                    <button name="action_send" type="object" string="Enviar para firmar" class="btn-primary"
-                            confirm="Se enviará al cliente el enlace para firmar estos documentos (le llega por correo desde el historial del pedido). ¿Continuar?"/>
+                            icon="fa-eye" invisible="doc_mode == 'none'"/>
                     <button name="action_open_in_sign" type="object" string="Abrir en Firma" class="btn-secondary"
-                            help="Para mover o añadir campos de firma y enviarlo desde la app Firma"/>
+                            invisible="doc_mode != 'sign' or has_active_sign"
+                            help="Para mover o añadir campos de firma y enviarlo desde la app Firma (sin factura)"/>
                     <button string="Cerrar" special="cancel" class="btn-link"/>
                 </footer>
             </form>

@@ -8,8 +8,8 @@
             <xpath expr="//header" position="inside">
                 <button name="action_nds_prepare_contract" type="object" class="btn-primary"
                         string="Preparar documentación"
-                        invisible="state != 'sale' or nds_sign_state in ('sent', 'signed')"
-                        help="Elegir los contratos y documentos, revisarlos y enviarlos para firmar"/>
+                        invisible="state != 'sale'"
+                        help="Elegir qué se envía al cliente (documentación para firmar o en PDF, facturas, otros adjuntos), revisarlo y enviarlo en un mismo correo"/>
             </xpath>
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_nds_open_sign_request" type="object" class="oe_stat_button"

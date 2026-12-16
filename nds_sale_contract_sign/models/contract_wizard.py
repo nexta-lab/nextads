@@ -261,7 +261,7 @@ class NdsContractWizard(models.TransientModel):
             body += Markup(
                 "<p>La documentación se firma en línea, sin imprimir nada:</p>"
                 "<p><a href=\"%s\" style=\"display:inline-block;padding:10px 18px;border-radius:6px;"
-                "background-color:#AF5894;color:#ffffff;text-decoration:none;font-weight:600\">Revisar y firmar</a></p>"
+                "background-color:#AF5894;color:#ffffff;text-decoration:none;font-weight:600\"><span style=\"color:#ffffff\">Revisar y firmar</span></a></p>"
             ) % NDS_SIGN_ANCHOR
         attached = []
         if self.doc_mode == 'pdf':

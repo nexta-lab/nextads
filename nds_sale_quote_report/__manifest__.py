@@ -25,7 +25,7 @@ Cambia solo el informe de presupuesto / pedido de venta (no facturas ni albarane
     'website': "https://www.nextads.es",
     'license': "LGPL-3",
     'category': 'Sales/Sales',
-    'version': '18.0.1.11.1',
+    'version': '18.0.1.12.0',
     'depends': [
         'sale_management',
         'sale_pdf_quote_builder',
@@ -34,6 +34,7 @@ Cambia solo el informe de presupuesto / pedido de venta (no facturas ni albarane
         'report/paperformat.xml',
         'report/external_layout.xml',
         'report/sale_order_report.xml',
+        'report/invoice_report.xml',
         'data/quotation_documents.xml',
         'data/form_field_paths.xml',
         'views/sale_order_views.xml',

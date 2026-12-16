@@ -218,19 +218,21 @@
                         <p>5.1. Toda la Información Confidencial sigue siendo propiedad de la Parte Reveladora. Este Acuerdo
                             no concede a la Parte Receptora ninguna licencia ni derecho sobre ella, salvo su uso para la
                             Finalidad.</p>
-                        <p>5.2. NEXTA conserva la titularidad de los derechos de propiedad intelectual sobre el código, los
-                            módulos y los desarrollos que realice, así como sobre su metodología, plantillas y herramientas.
-                            Una vez pagados, NEXTA concede a EL CLIENTE una licencia de uso no exclusiva, indefinida,
-                            irrevocable y sin coste adicional sobre los desarrollos realizados para él, que le permite
-                            usarlos para su actividad, en cualquier servidor, acceder a su código fuente y modificarlos o
-                            encargar su mantenimiento a terceros, también si deja de contratar con NEXTA. La licencia no
-                            permite vender, distribuir ni sublicenciar los desarrollos a terceros ajenos a EL CLIENTE.</p>
-                        <p>5.3. Odoo y los módulos de la comunidad o de terceros se rigen por sus propias licencias. EL
-                            CLIENTE podrá usar libremente para su actividad los documentos y entregables elaborados para él
-                            (mapas de procesos, actas, guías e informes). NEXTA podrá reutilizar en otros proyectos los
-                            componentes y conocimientos genéricos de sus desarrollos, pero nunca la Información Confidencial
-                            de EL CLIENTE ni los elementos que reflejen sus procesos o datos.</p>
-                        <p>5.4. Lo pactado expresamente por escrito en un presupuesto o contrato de servicio sobre la
+                        <p>5.2. Los desarrollos a medida que EL CLIENTE encargue y pague a NEXTA son propiedad de EL CLIENTE
+                            desde su pago. EL CLIENTE podrá usarlos para su actividad en cualquier servidor, acceder a su código
+                            fuente, modificarlos y encargar su mantenimiento a terceros, también si deja de contratar con
+                            NEXTA.</p>
+                        <p>5.3. EL CLIENTE concede a NEXTA, sin coste y sin limitación de tiempo, el derecho a reutilizar ese
+                            código, total o parcialmente, en otros proyectos y para uso interno, sin incluir nunca la
+                            Información Confidencial de EL CLIENTE ni datos que permitan identificarle a él o a sus
+                            procesos.</p>
+                        <p>5.4. NEXTA conserva la titularidad de su metodología, plantillas y herramientas, y de los
+                            componentes generales que ya tuviera o desarrolle con carácter general. Cuando formen parte de un
+                            desarrollo para EL CLIENTE, este podrá usarlos sin coste y sin limitación de tiempo junto con ese
+                            desarrollo. Odoo y los módulos de la comunidad o de terceros se rigen por sus propias licencias.
+                            EL CLIENTE podrá usar libremente para su actividad los documentos y entregables elaborados para él
+                            (mapas de procesos, actas, guías e informes).</p>
+                        <p>5.5. Lo pactado expresamente por escrito en un presupuesto o contrato de servicio sobre la
                             propiedad de un desarrollo concreto prevalecerá sobre esta cláusula.</p>
 
                         <h5>6. Devolución y destrucción</h5>
@@ -595,8 +597,8 @@
 
                         <h5>8. Propiedad intelectual</h5>
                         <p>La propiedad intelectual de las configuraciones, los desarrollos y la documentación se rige por la
-                            cláusula 5 del Acuerdo de Confidencialidad, salvo que las condiciones particulares de este pedido
-                            digan otra cosa.</p>
+                            cláusula 5 del Acuerdo de Confidencialidad (los desarrollos encargados y pagados son de EL CLIENTE, y NEXTA puede reutilizarlos en otros proyectos y para uso interno), salvo que las condiciones particulares de este
+                            pedido digan otra cosa.</p>
 
                         <t t-call="nds_sale_contract_sign.report_nds_contract_project_liability">
                             <t t-set="n_resp" t-value="'9'"/>
@@ -699,11 +701,11 @@
                             desarrollo a medida debe revisarse y, en su caso, adaptarse en cada actualización de versión.</p>
 
                         <h5>7. Propiedad intelectual</h5>
-                        <p>La propiedad intelectual del desarrollo se rige por la cláusula 5 del Acuerdo de Confidencialidad,
-                            salvo que las condiciones particulares de este pedido digan otra cosa. En todo caso, quedan
-                            excluidos los módulos estándar de Odoo, los de la comunidad OCA y de terceros, y las herramientas
-                            y componentes generales de NEXTA, que EL CLIENTE puede seguir utilizando sin limitación de tiempo
-                            en sus bases de datos de Odoo.</p>
+                        <p>El desarrollo es propiedad de EL CLIENTE desde su pago, y NEXTA conserva el derecho a reutilizar
+                            su código en otros proyectos y para uso interno, conforme a la cláusula 5 del Acuerdo de
+                            Confidencialidad, salvo que las condiciones particulares de este pedido digan otra cosa. Los
+                            módulos estándar de Odoo, los de la comunidad OCA y de terceros se rigen por sus licencias, y las
+                            herramientas y componentes generales de NEXTA, por la cláusula 5.4 de ese Acuerdo.</p>
 
                         <t t-call="nds_sale_contract_sign.report_nds_contract_project_liability">
                             <t t-set="n_resp" t-value="'8'"/>
@@ -804,8 +806,8 @@
 
                         <h5>7. Propiedad intelectual</h5>
                         <p>La propiedad intelectual de los desarrollos realizados con cargo a la bolsa se rige por la cláusula 5
-                            del Acuerdo de Confidencialidad, salvo que las condiciones particulares de este pedido digan otra
-                            cosa.</p>
+                            del Acuerdo de Confidencialidad (los desarrollos encargados y pagados son de EL CLIENTE, y NEXTA puede reutilizarlos en otros proyectos y para uso interno), salvo que las condiciones particulares de este pedido
+                            digan otra cosa.</p>
 
                         <t t-call="nds_sale_contract_sign.report_nds_contract_project_liability">
                             <t t-set="n_resp" t-value="'8'"/>
@@ -1184,7 +1186,7 @@
 
                         <h5>9. Propiedad intelectual y versiones</h5>
                         <p>9.1. La propiedad intelectual de los desarrollos se rige por la cláusula 5 del Acuerdo de
-                            Confidencialidad.</p>
+                            Confidencialidad (los desarrollos encargados y pagados son de EL CLIENTE, y NEXTA puede reutilizarlos en otros proyectos y para uso interno).</p>
                         <p>9.2. La actualización a una versión superior de Odoo es un proyecto independiente y se
                             presupuestará aparte. EL CLIENTE reconoce que cada desarrollo a medida debe revisarse y, en su
                             caso, adaptarse en cada actualización de versión, con el coste correspondiente, y que NEXTA no

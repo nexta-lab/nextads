@@ -402,14 +402,36 @@ class SaleOrder(models.Model):
         }
 
     def action_nds_prepare_contract(self):
-        """Asistente para elegir, revisar y enviar la documentación del pedido."""
+        """Asistente para elegir qué se envía al cliente (documentación, facturas, adjuntos) y revisarlo."""
         self.ensure_one()
-        if self.nds_sign_request_id and self.nds_sign_request_id.state in ('sent', 'signed'):
-            raise UserError(_("Este pedido ya tiene documentación enviada (%s). Si hay que rehacerla, "
-                              "cancelad antes esa solicitud en Firma.",
-                              self.nds_sign_request_id.reference or self.nds_sign_request_id.display_name))
         wizard = self.env['nds.contract.wizard'].create({'order_id': self.id})
         return wizard._nds_reopen()
+
+    def _nds_has_active_sign(self):
+        self.ensure_one()
+        request = self.sudo().nds_sign_request_id
+        return bool(request) and request.state in ('sent', 'signed')
+
+    def _nds_posted_invoices(self):
+        self.ensure_one()
+        return self.invoice_ids.filtered(lambda m: m.state == 'posted' and m.move_type == 'out_invoice')
+
+    def _nds_invoice_pdf(self, invoice):
+        """PDF oficial de la factura. Si aún no existe, se genera por la vía estándar de Odoo
+        (la misma que «Enviar e imprimir» en modo descarga), sin enviar ningún correo."""
+        self.ensure_one()
+        if not invoice.invoice_pdf_report_id:
+            self.env['account.move.send']._generate_and_send_invoices(invoice, sending_methods={'manual'})
+            invoice.invalidate_recordset(['invoice_pdf_report_id'])
+        if not invoice.invoice_pdf_report_id:
+            raise UserError(_("No se ha podido generar el PDF de la factura %s.", invoice.name))
+        return invoice.invoice_pdf_report_id
+
+    def _nds_sign_button(self, url):
+        return Markup(
+            "<a href=\"%s\" style=\"display:inline-block;padding:10px 18px;border-radius:6px;"
+            "background:#AF5894;color:#ffffff;text-decoration:none;font-weight:600\">Revisar y firmar</a>"
+        ) % url
 
     def action_nds_open_sign_request(self):
         self.ensure_one()

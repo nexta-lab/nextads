@@ -579,9 +579,9 @@
                             podrá facturar las fases ya realizadas.</p>
 
                         <h5>5. Formación</h5>
-                        <p>La formación se imparte a cada persona en las tareas que va a hacer en Odoo, en sesiones
-                            presenciales o por videollamada. Las videollamadas no se graban; si conviene grabar alguna, NEXTA
-                            lo avisará antes y pedirá permiso a los asistentes.</p>
+                        <p>La formación se imparte a cada persona en las tareas que va a hacer en Odoo, por videollamada o
+                            de forma presencial cuando NEXTA lo considere necesario. Las videollamadas no se graban; si conviene
+                            grabar alguna, NEXTA lo avisará antes y pedirá permiso a los asistentes.</p>
 
                         <h5>6. Precio y pago</h5>
                         <p>6.1. El precio es el indicado en las Condiciones Particulares, sin IVA, y se paga en la forma
@@ -589,6 +589,10 @@
                         <p>6.2. Las licencias de Odoo, el alojamiento, el soporte posterior y cualquier herramienta, módulo de
                             pago, suscripción o servicio de terceros no están incluidos. Si alguno fuera necesario, NEXTA lo
                             comunicará antes y solo se contratará con la aprobación de EL CLIENTE.</p>
+                        <p>6.3. El proyecto se realiza en remoto. Los desplazamientos los decide el equipo de NEXTA según lo
+                            que necesite el proyecto. Si EL CLIENTE solicita que alguna sesión o trabajo sea presencial, el
+                            desplazamiento se facturará aparte del precio del proyecto: el kilometraje, al importe por kilómetro que fije cada año el organismo competente, y el tiempo de
+                            desplazamiento, a la tarifa horaria de NEXTA.</p>
 
                         <h5>7. Después de la implantación</h5>
                         <p>Terminada la implantación, el soporte, las consultas, las nuevas formaciones, la consultoría y los
@@ -684,7 +688,9 @@
                         <p>El precio es el indicado en las Condiciones Particulares, sin IVA, y se paga en la forma indicada en
                             ellas. Las licencias de Odoo, el alojamiento, el soporte y cualquier herramienta, módulo de pago o
                             servicio de terceros no están incluidos; si alguno fuera necesario, NEXTA lo comunicará antes y
-                            solo se contratará con la aprobación de EL CLIENTE.</p>
+                            solo se contratará con la aprobación de EL CLIENTE. El desarrollo se realiza en remoto; si EL
+                            CLIENTE solicita alguna reunión o trabajo presencial, el desplazamiento se facturará aparte: el
+                            kilometraje, al importe por kilómetro que fije cada año el organismo competente, y el tiempo de desplazamiento, a la tarifa horaria de NEXTA.</p>
 
                         <h5>5. Garantía</h5>
                         <p>5.1. NEXTA corregirá sin coste los errores de funcionamiento del desarrollo, respecto al alcance
@@ -770,11 +776,13 @@
                         <h5>2. Consumo de las horas</h5>
                         <p>2.1. Las horas se consumen a medida que EL CLIENTE solicita servicios, por el tiempo real
                             dedicado, en fracciones de quince (15) minutos, e incluyen el análisis, la configuración, el
-                            desarrollo, las pruebas, la documentación y la formación. El tiempo de desplazamiento a las
-                            oficinas de EL CLIENTE en la provincia de Castellón no se computa.</p>
-                        <p>2.2. Antes de empezar un trabajo de más de cuatro (4) horas, NEXTA comunicará a EL CLIENTE la
+                            desarrollo, las pruebas, la documentación y la formación.</p>
+                        <p>2.2. Los servicios se prestan en remoto. Si es necesario desplazarse a las instalaciones de EL CLIENTE,
+                            el tiempo de desplazamiento se descuenta de la bolsa como horas de servicio y el kilometraje se
+                            factura aparte, al importe por kilómetro que fije cada año el organismo competente.</p>
+                        <p>2.3. Antes de empezar un trabajo de más de cuatro (4) horas, NEXTA comunicará a EL CLIENTE la
                             estimación para su aprobación.</p>
-                        <p>2.3. NEXTA avisará a EL CLIENTE cuando haya consumido el 80 % de las horas y le facilitará un
+                        <p>2.4. NEXTA avisará a EL CLIENTE cuando haya consumido el 80 % de las horas y le facilitará un
                             informe de las horas consumidas al menos una vez al mes y siempre que lo pida. Los trabajos que
                             superen las horas disponibles se presupuestarán por separado.</p>
 
@@ -1110,8 +1118,9 @@
                         <h5>4. Bolsa de horas</h5>
                         <p>4.1. Las horas se computan por el tiempo real dedicado, en fracciones de quince (15) minutos, e
                             incluyen el diagnóstico, la configuración, el desarrollo, las pruebas, la documentación y la
-                            formación. El tiempo de desplazamiento a las oficinas de EL CLIENTE en la provincia de Castellón
-                            no se computa.</p>
+                            formación. Los servicios se prestan en remoto. Si es necesario desplazarse a las instalaciones de
+                            EL CLIENTE, el tiempo de desplazamiento se computa como horas de servicio y el kilometraje se
+                            factura aparte, al importe por kilómetro que fije cada año el organismo competente.</p>
                         <p>4.2. NEXTA registrará en su sistema cada intervención, con su fecha, descripción y tiempo, que EL
                             CLIENTE puede consultar en el portal de clientes.</p>
                         <p>4.3. Agotadas las horas incluidas, las horas adicionales se facturarán a 60 € + IVA por hora, a

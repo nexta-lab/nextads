@@ -230,13 +230,14 @@ class SaleOrder(models.Model):
         'crm': 'CRM', 'seo': 'SEO', 'geo': 'GEO', 'sem': 'SEM', 'erp': 'ERP', 'sepa': 'SEPA',
         'ia': 'IA', 'tpv': 'TPV', 'api': 'API', 'b2b': 'B2B', 'b2c': 'B2C',
         'odoo': 'Odoo', 'wordpress': 'WordPress', 'google': 'Google', 'whatsapp': 'WhatsApp',
+        'wifi': 'WiFi', 'vpn': 'VPN', 'eset': 'ESET',
     }
 
     @api.model
     def _nds_block_name(self, text):
         """Nombre de sección en minúsculas para ir dentro de una frase, respetando siglas y marcas."""
         words = []
-        for word in self._nds_clean_title(text).split():
+        for word in NDS_SECTION_NUMBER.sub('', self._nds_clean_title(text)).split():
             core = word.strip('.,;:()«»"\'')
             keep = self.NDS_KEEP_WORDS.get(core.lower())
             if keep:

@@ -146,7 +146,8 @@
         <xpath expr="//table[hasclass('o_main_table')]" position="before">
             <div class="nds-cap" t-if="nds_cap_mode">
                 <!-- Resumen -->
-                <table class="nds-sum">
+                <!-- Con un solo capítulo el resumen repetiría el mismo importe -->
+                <table class="nds-sum" t-if="len(nds_cap['chapters']) &gt; 1 or (nds_cap['recurring'] and nds_cap['one_time'])">
                     <tbody>
                         <tr class="nds-keep">
                             <td>

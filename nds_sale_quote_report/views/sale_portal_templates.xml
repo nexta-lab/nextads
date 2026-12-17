@@ -279,7 +279,7 @@
                 <t t-set="nds_cur" t-value="sale_order.currency_id"/>
                 <div class="nds-portal nds-pc">
                     <!-- Resumen -->
-                    <div class="nds-pc-sum">
+                    <div class="nds-pc-sum" t-if="len(nds_cap['chapters']) &gt; 1 or (nds_cap['recurring'] and nds_cap['one_time'])">
                         <div class="nds-pc-label">Resumen de la inversión</div>
                         <div class="nds-pc-sum-row" t-foreach="nds_cap['chapters']" t-as="ch">
                             <span class="nds-pc-sum-num" t-out="ch['number']"/>

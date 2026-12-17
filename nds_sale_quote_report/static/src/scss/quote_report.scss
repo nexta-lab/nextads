@@ -383,8 +383,8 @@ $nds-gutter: 7mm;         // 11 + 7 = 18 mm de margen lateral, como el resto del
         color: $nds-body;
         text-align: left;
         p { margin: 0 0 1.1mm 0; }
-        p strong, p b { font-weight: 600; color: $nds-primary; }
-        .nds-sp { display: inline-block; width: 0.3em; }
+        // negrita dentro de una frase: solo color; con otro grosor wkhtmltopdf monta la palabra sobre el espacio anterior
+        p strong, p b { font-weight: inherit; color: $nds-primary; }
         p.nds-terms-h strong, p.nds-terms-h b {
             display: block;
             margin-top: 2.8mm;

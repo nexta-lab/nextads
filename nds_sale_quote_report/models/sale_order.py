@@ -275,22 +275,23 @@ class SaleOrder(models.Model):
         products = self.order_line.filtered(lambda l: not l.display_type).product_id.product_tmpl_id
         return not any(products.mapped('nds_proposal_text'))
 
-    def _nds_terms_html(self):
+    def _nds_terms_html(self, pdf=False):
         """Condiciones con los títulos de cláusula marcados (p.nds-terms-h) para el PDF y el portal."""
         self.ensure_one()
         from markupsafe import Markup
         html = str(self.note or '')
         html = re.sub(r'<p[^>]*>\s*(?:<br\s*/?>\s*)*</p>', '', html)  # párrafos vacíos: huecos al paginar
         html = NDS_TERMS_P.sub(nds_mark_heading, html)
-        # wkhtmltopdf se come el espacio normal justo antes de una negrita o un subrayado
-        html = re.sub(r' (<(?:strong|b|u|em|i)[\s>])', '\u00a0\\1', html)
+        if pdf:
+            # wkhtmltopdf se come el espacio justo antes de una negrita o un subrayado: va como margen
+            html = re.sub(r'[ \u00a0]<(strong|b|u|em|i)(?=[\s>])(?![^>]*\bclass=)', r'<\1 class="nds-sp"', html)
         return Markup(html)
 
     def _nds_note_groups(self):
         """Condiciones en bloques (título de cláusula + su texto) para que no se separen al paginar."""
         self.ensure_one()
         from markupsafe import Markup
-        parts = re.split(r'(?=<p[^>]*nds-terms-h)', str(self._nds_terms_html()))
+        parts = re.split(r'(?=<p[^>]*nds-terms-h)', str(self._nds_terms_html(pdf=True)))
         return [Markup(part) for part in parts if part.strip()]
 
     def _nds_portal_branded(self):

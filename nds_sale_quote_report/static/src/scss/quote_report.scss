@@ -383,7 +383,8 @@ $nds-gutter: 7mm;         // 11 + 7 = 18 mm de margen lateral, como el resto del
         color: $nds-body;
         text-align: left;
         p { margin: 0 0 1.1mm 0; }
-        p strong, p b {
+        p strong, p b { font-weight: 600; color: $nds-primary; }
+        p.nds-terms-h strong, p.nds-terms-h b {
             display: block;
             margin-top: 2.8mm;
             font-weight: 700;

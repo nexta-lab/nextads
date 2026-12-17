@@ -424,7 +424,7 @@ $nds-gutter: 7mm;         // 11 + 7 = 18 mm de margen lateral, como el resto del
             border-radius: 3mm;
             padding: 5mm 6mm 5mm 6mm !important;
         }
-        .nds-sum-head { margin-bottom: 2.5mm; }
+        .nds-sum-head { padding-bottom: 2.5mm; }
         .nds-sum-head .nds-label { @include nds-label; color: $nds-accent; }
         table.nds-sum-rows td { padding: 2.1mm 0 !important; vertical-align: baseline; border-bottom: 1px solid $nds-border !important; }
         td.nds-sum-num {
@@ -444,7 +444,7 @@ $nds-gutter: 7mm;         // 11 + 7 = 18 mm de margen lateral, como el resto del
         tr.nds-sum-total td.nds-sum-title { font-weight: 600; }
         tr.nds-sum-total td.nds-sum-amt { font-family: $nds-serif; font-weight: 600; font-size: 13pt; }
         .nds-sum-small { @include nds-label; margin-left: 2mm; font-size: 6.2pt; }
-        .nds-sum-split { margin-top: 3.2mm; }
+        .nds-sum-split { padding-top: 3.2mm; }
         .nds-sum-chip {
             display: inline-block;
             margin-right: 2.5mm;
@@ -459,8 +459,7 @@ $nds-gutter: 7mm;         // 11 + 7 = 18 mm de margen lateral, como el resto del
         .nds-sum-chip-rec { border-color: $nds-accent; b { color: $nds-accent; } }
 
         // Capítulos
-        table.nds-ch { margin-bottom: 4mm; }
-        table.nds-ch-head { margin: 4mm 0 0 0; }
+        table.nds-ch { margin-top: 6mm; }
         table.nds-ch-head td {
             vertical-align: bottom;
             padding: 0 0 2.6mm 0 !important;
@@ -500,14 +499,14 @@ $nds-gutter: 7mm;         // 11 + 7 = 18 mm de margen lateral, como el resto del
             color: $nds-primary;
         }
         .nds-it-cap { margin-top: 0.8mm; font-size: 7.8pt; color: $nds-muted; }
-        p.nds-it-intro { margin: 2mm 0 0 0; font-size: 8.8pt; line-height: 1.5; }
-        table.nds-it-facts { margin-top: 2.4mm; }
+        p.nds-it-intro { margin: 0; padding-top: 2mm; font-size: 8.8pt; line-height: 1.5; }
+        table.nds-it-facts { margin: 0; }
+        table.nds-it-facts tr:first-child td { padding-top: 2.6mm !important; }
         table.nds-it-facts td { padding: 1.3mm 0 !important; vertical-align: top; }
         td.nds-it-k {
             @include nds-label;
-            width: 30mm;
+            width: 34mm;
             padding-right: 4mm !important;
-            padding-top: 1.9mm !important;
             font-size: 6.4pt;
             line-height: 1.35;
             color: $nds-accent;
@@ -526,7 +525,9 @@ $nds-gutter: 7mm;         // 11 + 7 = 18 mm de margen lateral, como el resto del
             font-weight: 600;
         }
         .nds-it-note {
-            margin: 3mm 0;
+            margin: 0;
+            border-top: 3mm solid #FFFFFF;
+            border-bottom: 3mm solid #FFFFFF;
             padding: 3mm 4mm;
             border-radius: 2mm;
             background-color: $nds-accent-soft;
@@ -537,8 +538,8 @@ $nds-gutter: 7mm;         // 11 + 7 = 18 mm de margen lateral, como el resto del
         }
 
         // Notas generales
-        table.nds-notes { margin: 6mm 0 2mm 0; }
-        .nds-notes-head { margin-bottom: 2.5mm; }
+        table.nds-notes { margin: 7mm 0 2mm 0; }
+        .nds-notes-head { padding-bottom: 2.5mm; }
         .nds-notes-head .nds-label { @include nds-label; color: $nds-accent; }
         table.nds-note td { padding: 3mm 0 !important; border-top: 1px solid $nds-border !important; vertical-align: top; }
         td.nds-note-k {

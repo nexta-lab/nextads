@@ -36,13 +36,15 @@ class SaleOrder(models.Model):
     nds_punto_partida = fields.Text(
         string="Punto de partida",
         compute='_compute_nds_proposal_texts', store=True, readonly=False, copy=True,
-        help="Qué necesita la empresa del cliente, dicho a ella directamente y concreto para este trabajo. "
-             "Escribid seguido: cada salto de línea empieza un párrafo nuevo.",
+        help="Qué se necesita en la empresa del cliente, en tercera persona y concreto para este trabajo: "
+             "«En {empresa} se necesita…», «En {empresa} se busca…». Nunca «necesitáis» ni «vuestro». "
+             "Cada salto de línea empieza un párrafo nuevo.",
     )
     nds_que_haremos = fields.Text(
         string="Qué vamos a hacer",
         compute='_compute_nds_proposal_texts', store=True, readonly=False, copy=True,
-        help="Cómo lo vamos a resolver y qué gana el cliente con cada parte. "
+        help="Cómo lo vamos a resolver, en primera persona del plural: «Por eso, vamos a…». "
+             "Al cliente se le nombra en tercera persona ({empresa}, su equipo), nunca «os» ni «vuestro». "
              "Cada salto de línea empieza un párrafo nuevo.",
     )
     nds_incluye = fields.Text(
@@ -152,14 +154,15 @@ class SaleOrder(models.Model):
 
     def _nds_company_name(self):
         """Nombre de la empresa del cliente para {empresa}, sin «S.L.» y similares.
-        Si el cliente es un particular, «vuestra empresa»."""
+        Si el cliente es un particular, «la empresa»: los textos van en tercera persona
+        («En {empresa} se necesita…»), nunca hablando de «vosotros»."""
         self.ensure_one()
         partner = self.partner_id.commercial_partner_id
         if not partner or not partner.is_company:
-            return "vuestra empresa"
+            return "la empresa"
         name = ' '.join((partner.name or '').split())
         name = self._NDS_LEGAL_SUFFIX.sub('', name).strip(' ,')
-        return name or "vuestra empresa"
+        return name or "la empresa"
 
     def _nds_auto_text(self, field_name):
         """Texto automático con {empresa} ya cambiado por el nombre del cliente."""
@@ -255,14 +258,15 @@ class SaleOrder(models.Model):
                 blocks.append(name)
         if not blocks:
             return ''
+        company = self._nds_company_name()
         if len(blocks) == 1:
-            return ("Os proponemos un proyecto centrado en %s. A continuación detallamos qué "
-                    "haremos y con qué dedicación, y lo validaremos con vosotros antes de darlo por "
-                    "cerrado." % blocks[0])
+            return ("Vamos a desarrollar un proyecto centrado en %s. En las páginas siguientes se "
+                    "detalla qué vamos a hacer, y lo vamos a validar con el equipo de %s antes de "
+                    "darlo por cerrado." % (blocks[0], company))
         listed = ', '.join(blocks[:-1]) + ' y ' + blocks[-1]
-        return ("Os proponemos un proyecto organizado en %d bloques de trabajo: %s. A continuación "
-                "detallamos qué haremos en cada uno y con qué dedicación, y los "
-                "validaremos con vosotros antes de dar por cerrada cada fase." % (len(blocks), listed))
+        return ("Vamos a desarrollar un proyecto organizado en %d bloques de trabajo: %s. En las "
+                "páginas siguientes se detalla qué vamos a hacer en cada uno, y vamos a validarlo con "
+                "el equipo de %s antes de dar por cerrada cada fase." % (len(blocks), listed, company))
 
     def _nds_proposal_missing(self):
         """Avisos para el comercial: textos de la propuesta que se están rellenando solos o faltan."""

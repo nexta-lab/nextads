@@ -8,14 +8,16 @@ class ProductTemplate(models.Model):
     nds_proposal_situation = fields.Text(
         string="Punto de partida del cliente",
         translate=True,
-        help="Qué necesita la empresa cuando contrata este servicio, dicho a ella directamente. "
-             "Rellena «Punto de partida» en «Vuestra propuesta» cuando el presupuesto no trae texto propio "
-             "ni plantilla. Podéis escribir {empresa}: se cambia por el nombre del cliente.",
+        help="Qué se necesita en la empresa cuando contrata este servicio, en tercera persona: "
+             "«En {empresa} se necesita…». Nunca «necesitáis» ni «vuestro». Rellena «Punto de partida» "
+             "en «Vuestra propuesta» cuando el presupuesto no trae texto propio ni plantilla. "
+             "{empresa} se cambia por el nombre del cliente.",
     )
     nds_proposal_text = fields.Text(
         string="Qué hacemos en este servicio",
         translate=True,
-        help="Explicación para el cliente de en qué consiste el servicio y qué hacemos nosotros. "
+        help="En qué consiste el servicio, empezando por «Vamos a…» y nombrando al cliente en tercera "
+             "persona ({empresa}, su equipo), nunca «os» ni «vuestro». "
              "Rellena «Qué vamos a hacer» en la página «Vuestra propuesta» cuando el presupuesto no "
              "trae un texto propio. Cada salto de línea empieza un párrafo nuevo.",
     )

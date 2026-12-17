@@ -275,20 +275,24 @@ class SaleOrder(models.Model):
         products = self.order_line.filtered(lambda l: not l.display_type).product_id.product_tmpl_id
         return not any(products.mapped('nds_proposal_text'))
 
-    def _nds_terms_html(self):
+    def _nds_terms_html(self, pdf=False):
         """Condiciones con los títulos de cláusula marcados (p.nds-terms-h) para el PDF y el portal."""
         self.ensure_one()
         from markupsafe import Markup
         html = str(self.note or '')
         html = re.sub(r'<p[^>]*>\s*(?:<br\s*/?>\s*)*</p>', '', html)  # párrafos vacíos: huecos al paginar
         html = NDS_TERMS_P.sub(nds_mark_heading, html)
+        if pdf:
+            # wkhtmltopdf se come el espacio de antes de una negrita o un subrayado dentro de una frase
+            # («parte deNextaDS»): en el PDF esas frases van en texto seguido
+            html = NDS_TERMS_P.sub(nds_plain_sentence, html)
         return Markup(html)
 
     def _nds_note_groups(self):
         """Condiciones en bloques (título de cláusula + su texto) para que no se separen al paginar."""
         self.ensure_one()
         from markupsafe import Markup
-        parts = re.split(r'(?=<p[^>]*nds-terms-h)', str(self._nds_terms_html()))
+        parts = re.split(r'(?=<p[^>]*nds-terms-h)', str(self._nds_terms_html(pdf=True)))
         return [Markup(part) for part in parts if part.strip()]
 
     def _nds_portal_branded(self):
@@ -353,6 +357,16 @@ def nds_capitalize(text):
     """Primera letra en mayúscula: los textos van solos en su columna."""
     text = (text or '').strip()
     return text[:1].upper() + text[1:]
+
+
+
+def nds_plain_sentence(match):
+    """Quita negritas, subrayados y cursivas de un párrafo de condiciones que no es título."""
+    attrs = match.group(1) or ''
+    if 'nds-terms-h' in attrs:
+        return match.group(0)
+    inner = re.sub(r'</?(?:strong|b|u|em|i)(?:\s[^>]*)?>', '', match.group(2))
+    return '<p%s>%s</p>' % (attrs, inner)
 
 
 def nds_mark_heading(match):

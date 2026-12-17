@@ -283,8 +283,8 @@ class SaleOrder(models.Model):
         html = re.sub(r'<p[^>]*>\s*(?:<br\s*/?>\s*)*</p>', '', html)  # párrafos vacíos: huecos al paginar
         html = NDS_TERMS_P.sub(nds_mark_heading, html)
         if pdf:
-            # wkhtmltopdf se come el espacio justo antes de una negrita o un subrayado: va como margen
-            html = re.sub(r'[ \u00a0]<(strong|b|u|em|i)(?=[\s>])(?![^>]*\bclass=)', r'<\1 class="nds-sp"', html)
+            # wkhtmltopdf se come el espacio justo antes de una negrita o un subrayado: va como hueco fijo
+            html = re.sub(r'[ \u00a0](?=<(?:strong|b|u|em|i)[\s>])', '<span class="nds-sp"></span>', html)
         return Markup(html)
 
     def _nds_note_groups(self):

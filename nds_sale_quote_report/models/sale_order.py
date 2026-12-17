@@ -281,7 +281,8 @@ class SaleOrder(models.Model):
         from markupsafe import Markup
         html = str(self.note or '')
         html = re.sub(r'<p[^>]*>\s*(?:<br\s*/?>\s*)*</p>', '', html)  # párrafos vacíos: huecos al paginar
-        parts = re.split(r'(?=<p[^>]*>\s*<(?:strong|b)>)', html)
+        html = NDS_TERMS_P.sub(nds_mark_heading, html)
+        parts = re.split(r'(?=<p[^>]*nds-terms-h)', html)
         return [Markup(part) for part in parts if part.strip()]
 
     def _nds_portal_branded(self):
@@ -337,6 +338,31 @@ class SaleOrder(models.Model):
 
 # «Qué es: …», «Para qué sirve: …», «Incluye: …»: etiqueta corta seguida de dos puntos
 NDS_FACT = re.compile(r'^\s*([A-ZÁÉÍÓÚÑ¿][^:\n]{1,38}?)\s*:\s+(\S.*)$')
+NDS_TERMS_P = re.compile(r'<p(\s[^>]*)?>(.*?)</p>', re.S)
+NDS_TAG = re.compile(r'<[^>]+>')
+NDS_BOLD = re.compile(r'<(strong|b)(?:\s[^>]*)?>(.*?)</\1>', re.S)
+
+
+def nds_capitalize(text):
+    """Primera letra en mayúscula: los textos van solos en su columna."""
+    text = (text or '').strip()
+    return text[:1].upper() + text[1:]
+
+
+def nds_mark_heading(match):
+    """Marca el párrafo de condiciones que es solo un título en negrita; la negrita dentro de una frase sigue en línea."""
+    attrs, inner = match.group(1) or '', match.group(2)
+    plain = ' '.join(NDS_TAG.sub(' ', inner).split())
+    bold = ' '.join(NDS_TAG.sub(' ', ' '.join(m.group(2) for m in NDS_BOLD.finditer(inner))).split())
+    if not plain or plain != bold:
+        return match.group(0)
+    if 'class=' in attrs:
+        attrs = re.sub(r'class="([^"]*)"', r'class="\1 nds-terms-h"', attrs, count=1)
+    else:
+        attrs += ' class="nds-terms-h"'
+    return '<p%s>%s</p>' % (attrs, inner)
+
+
 NDS_SECTION_NUMBER = re.compile(r'^\s*\d+\s*[\.\)\-–]\s*')
 NDS_PERIODS = {
     'day': ("día", "días", "Diario"),
@@ -387,7 +413,7 @@ class SaleOrderChapters(models.Model):
         for row in rows:
             match = NDS_FACT.match(row)
             if match:
-                facts.append((match.group(1).strip(), match.group(2).strip()))
+                facts.append((match.group(1).strip(), nds_capitalize(match.group(2))))
             elif facts:
                 # una línea sin etiqueta tras una etiqueta continúa ese mismo punto
                 label, text = facts[-1]
@@ -400,7 +426,7 @@ class SaleOrderChapters(models.Model):
         text = ' '.join((line.name or '').split())
         match = NDS_FACT.match(text)
         if match:
-            return {'label': match.group(1).strip(), 'text': match.group(2).strip()}
+            return {'label': match.group(1).strip(), 'text': nds_capitalize(match.group(2))}
         return {'label': False, 'text': text}
 
     def _nds_line_item(self, line):

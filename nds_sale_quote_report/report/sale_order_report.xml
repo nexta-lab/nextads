@@ -185,10 +185,8 @@
                 </table>
 
                 <!-- Capítulos -->
-                <table class="nds-ch" t-foreach="nds_cap['chapters']" t-as="ch">
-                    <tbody>
-                        <tr class="nds-keep" t-foreach="ch['items']" t-as="it">
-                            <td>
+                <div class="nds-ch" t-foreach="nds_cap['chapters']" t-as="ch">
+                        <div class="nds-keep-b" t-foreach="ch['items']" t-as="it">
                                 <table class="nds-ch-head" t-if="it_first">
                                     <tr>
                                         <td class="nds-ch-num" t-out="ch['number']"/>
@@ -236,10 +234,8 @@
                                         </td>
                                     </tr>
                                 </table>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+                        </div>
+                </div>
 
                 <!-- Notas generales -->
                 <table class="nds-notes" t-if="nds_cap['notes']">

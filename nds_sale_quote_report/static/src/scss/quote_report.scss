@@ -409,8 +409,10 @@ $nds-gutter: 7mm;         // 11 + 7 = 18 mm de margen lateral, como el resto del
     .nds-cap {
         color: $nds-body;
         tr.nds-keep { page-break-inside: avoid; }
+        div.nds-ch { display: block; }
+        div.nds-keep-b { display: block; page-break-inside: avoid; }
         table { width: 100%; border-collapse: separate; border-spacing: 0; }
-        table.nds-sum, table.nds-ch, table.nds-notes,
+        table.nds-sum, table.nds-notes,
         table.nds-sum-rows, table.nds-ch-head, table.nds-it, table.nds-it-facts, table.nds-note {
             @include nds-no-borders;
             td { border: 0 !important; background: transparent; }
@@ -459,7 +461,7 @@ $nds-gutter: 7mm;         // 11 + 7 = 18 mm de margen lateral, como el resto del
         .nds-sum-chip-rec { border-color: $nds-accent; b { color: $nds-accent; } }
 
         // Capítulos
-        table.nds-ch { margin-top: 6mm; }
+        div.nds-ch { padding-top: 6mm; }
         table.nds-ch-head td {
             vertical-align: bottom;
             padding: 0 0 2.6mm 0 !important;

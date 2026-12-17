@@ -20,6 +20,8 @@
             <t t-set="nds_doc_label"
                t-value="'Factura proforma' if nds_is_proforma else ('Presupuesto' if doc.state in ['draft', 'sent'] else 'Pedido')"/>
             <t t-set="nds_header_tag" t-value="'%s %s' % (nds_doc_label, doc.name)"/>
+            <t t-set="nds_cap_mode" t-value="doc._nds_chapters_mode()"/>
+            <t t-set="nds_cap" t-value="doc._nds_chapters() if nds_cap_mode else False"/>
         </xpath>
 
         <!-- 3. Bloque de datos en lugar de la fila estándar de información -->
@@ -111,11 +113,11 @@
                         <span class="nds-label">Vuestra referencia</span>
                         <div class="nds-v"><span t-field="doc.client_order_ref"/></div>
                     </td>
-                    <t t-if="'is_subscription' in doc and doc.is_subscription">
+                    <t t-if="'is_subscription' in doc and doc.is_subscription and doc._nds_period()[1]">
                         <td>
-                            <span class="nds-label">Plan</span>
-                            <div class="nds-v"><span t-out="doc.plan_id.name"/></div>
-                            <div class="nds-v-small" t-if="doc.start_date">Desde <span t-field="doc.start_date"/></div>
+                            <span class="nds-label">Renovación</span>
+                            <div class="nds-v" t-out="doc._nds_period()[1]"/>
+                            <div class="nds-v-small">Solo lo marcado como recurrente</div>
                         </td>
                     </t>
                     <td t-if="'incoterm' in doc and doc.incoterm">
@@ -130,9 +132,134 @@
             </table>
         </xpath>
 
-        <!-- 4. Clase propia en la tabla de líneas -->
+        <!-- 4. Clase propia en la tabla de líneas; con capítulos, la tabla estándar no sale -->
         <xpath expr="//table[hasclass('o_main_table')]" position="attributes">
             <attribute name="class" add="nds-lines" separator=" "/>
+            <attribute name="t-if">not nds_cap_mode</attribute>
+        </xpath>
+
+        <!--
+            4b. Servicios por capítulos: resumen con un bloque por capítulo, cada capítulo con su
+            subtotal y cada concepto como una ficha (qué es, para qué sirve, incluye…).
+            Todo con tablas: wkhtmltopdf solo respeta «no partir» en las filas.
+        -->
+        <xpath expr="//table[hasclass('o_main_table')]" position="before">
+            <div class="nds-cap" t-if="nds_cap_mode">
+                <!-- Resumen -->
+                <table class="nds-sum">
+                    <tbody>
+                        <tr class="nds-keep">
+                            <td>
+                                <div class="nds-sum-head">
+                                    <span class="nds-label">Resumen de la inversión</span>
+                                </div>
+                                <table class="nds-sum-rows">
+                                    <tr t-foreach="nds_cap['chapters']" t-as="ch">
+                                        <td class="nds-sum-num" t-out="ch['number']"/>
+                                        <td class="nds-sum-title" t-out="ch['title']"/>
+                                        <td class="nds-sum-amt">
+                                            <span t-out="ch['subtotal']" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                        </td>
+                                    </tr>
+                                    <tr class="nds-sum-total">
+                                        <td/>
+                                        <td class="nds-sum-title">Total <span class="nds-sum-small">IVA no incluido</span></td>
+                                        <td class="nds-sum-amt">
+                                            <span t-field="doc.amount_untaxed" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <div class="nds-sum-split" t-if="nds_cap['recurring'] and nds_cap['one_time']">
+                                    <span class="nds-sum-chip">
+                                        Pago único
+                                        <b><span t-out="nds_cap['one_time']" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/></b>
+                                    </span>
+                                    <span class="nds-sum-chip nds-sum-chip-rec">
+                                        Se renueva <t t-out="nds_cap['period'][2]"/>
+                                        <b><span t-out="nds_cap['recurring']" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/></b>
+                                    </span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Capítulos -->
+                <table class="nds-ch" t-foreach="nds_cap['chapters']" t-as="ch">
+                    <tbody>
+                        <tr class="nds-keep" t-foreach="ch['items']" t-as="it">
+                            <td>
+                                <table class="nds-ch-head" t-if="it_first">
+                                    <tr>
+                                        <td class="nds-ch-num" t-out="ch['number']"/>
+                                        <td class="nds-ch-title" t-out="ch['title']"/>
+                                        <td class="nds-ch-sub">
+                                            <span class="nds-label">Subtotal</span>
+                                            <span class="nds-ch-sub-amt" t-out="ch['subtotal']" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <!-- Nota dentro del capítulo -->
+                                <div class="nds-it-note" t-if="it['kind'] == 'note'">
+                                    <b t-if="it['label']"><t t-out="it['label']"/>: </b><t t-out="it['text']"/>
+                                </div>
+                                <!-- Concepto -->
+                                <table t-if="it['kind'] == 'line'" t-att-class="'nds-it nds-it-first' if it_first else 'nds-it'">
+                                    <tr>
+                                        <td class="nds-it-main">
+                                            <div class="nds-it-title" t-out="it['title']"/>
+                                            <div class="nds-it-cap" t-if="it['show_qty'] or it['discount']">
+                                                <t t-if="it['show_qty']">
+                                                    <span t-out="it['qty']" t-options='{"widget": "float", "precision": 0 if it["qty_int"] else 2}'/>
+                                                    <t t-if="it['uom']"> <t t-out="it['uom']"/></t>
+                                                    ×
+                                                    <span t-out="it['unit_price']" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                                </t>
+                                                <t t-if="it['discount']">
+                                                    <t t-if="it['show_qty']"> · </t>descuento
+                                                    <span t-out="it['discount']" t-options='{"widget": "float", "precision": 0}'/> %
+                                                </t>
+                                            </div>
+                                            <p class="nds-it-intro" t-foreach="it['intro']" t-as="nds_par" t-out="nds_par"/>
+                                            <table class="nds-it-facts" t-if="it['facts']">
+                                                <tr t-foreach="it['facts']" t-as="fact">
+                                                    <td class="nds-it-k" t-out="fact[0]"/>
+                                                    <td class="nds-it-v" t-out="fact[1]"/>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                        <td class="nds-it-price">
+                                            <div class="nds-it-amt">
+                                                <span t-out="it['amount']" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                            </div>
+                                            <div class="nds-it-per" t-if="it['recurring']" t-out="nds_cap['period'][0]"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Notas generales -->
+                <table class="nds-notes" t-if="nds_cap['notes']">
+                    <tbody>
+                        <tr class="nds-keep" t-foreach="nds_cap['notes']" t-as="note">
+                            <td>
+                                <div class="nds-notes-head" t-if="note_first">
+                                    <span class="nds-label">A tener en cuenta</span>
+                                </div>
+                                <table class="nds-note">
+                                    <tr>
+                                        <td class="nds-note-k" t-out="note['label'] or ''"/>
+                                        <td class="nds-note-v" t-out="note['text']"/>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </xpath>
 
         <!--

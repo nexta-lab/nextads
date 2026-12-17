@@ -281,3 +281,104 @@ $nds-serif: 'NDS Serif', Georgia, serif;
         .nds-p-side { position: static; }
     }
 }
+
+// ---------------------------------------------------------------- servicios por capítulos
+.nds-pc {
+    margin: 0.5rem 0 2rem 0;
+    .nds-pc-label { @include nds-p-label; color: $nds-accent; margin-bottom: 0.6rem; }
+
+    .nds-pc-sum {
+        background: $nds-surface;
+        border-radius: 14px;
+        padding: 1.4rem 1.6rem 1.2rem;
+        margin-bottom: 2.4rem;
+    }
+    .nds-pc-sum-row {
+        display: flex;
+        align-items: baseline;
+        gap: 0.9rem;
+        padding: 0.55rem 0;
+        border-bottom: 1px solid $nds-border;
+        color: $nds-primary;
+    }
+    .nds-pc-sum-num { width: 1.8rem; flex: none; font-family: $nds-serif; font-weight: 600; color: $nds-accent; }
+    .nds-pc-sum-title { flex: 1; }
+    .nds-pc-sum-amt { white-space: nowrap; }
+    .nds-pc-sum-total {
+        border-bottom: 0;
+        border-top: 2px solid $nds-primary;
+        margin-top: 0.2rem;
+        padding-top: 0.8rem;
+        font-weight: 600;
+        small { @include nds-p-label; margin-left: 0.5rem; font-size: 0.62rem; }
+        .nds-pc-sum-amt { font-family: $nds-serif; font-size: 1.45rem; }
+    }
+    .nds-pc-chips { margin-top: 0.8rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .nds-pc-chip {
+        background: #FFFFFF;
+        border: 1px solid $nds-border;
+        border-radius: 999px;
+        padding: 0.3rem 0.9rem;
+        font-size: 0.85rem;
+        color: $nds-muted;
+        b { color: $nds-primary; font-weight: 600; margin-left: 0.3rem; }
+    }
+    .nds-pc-chip-rec { border-color: $nds-accent; b { color: $nds-accent; } }
+
+    .nds-pc-ch { margin-bottom: 2rem; }
+    .nds-pc-ch-head {
+        display: flex;
+        align-items: flex-end;
+        gap: 1rem;
+        padding-bottom: 0.6rem;
+        border-bottom: 2px solid $nds-accent;
+    }
+    .nds-pc-ch-num { font-family: $nds-serif; font-weight: 600; font-size: 2rem; line-height: 1; color: $nds-accent; }
+    .nds-pc-ch-title { flex: 1; margin: 0; font-family: $nds-serif; font-weight: 600; font-size: 1.35rem; color: $nds-primary; }
+    .nds-pc-ch-sub { text-align: right; white-space: nowrap; .nds-pc-label { display: block; margin: 0 0 0.1rem; color: $nds-muted; } b { color: $nds-primary; } }
+
+    .nds-pc-it { padding: 1.1rem 0; border-bottom: 1px solid $nds-border; }
+    .nds-pc-it-top { display: flex; gap: 1.5rem; justify-content: space-between; align-items: flex-start; }
+    .nds-pc-it-title { font-family: $nds-serif; font-weight: 600; font-size: 1.12rem; color: $nds-primary; line-height: 1.3; }
+    .nds-pc-it-cap { font-size: 0.85rem; color: $nds-muted; margin-top: 0.15rem; }
+    .nds-pc-it-price { text-align: right; white-space: nowrap; b { display: block; font-size: 1.08rem; color: $nds-primary; } }
+    .nds-pc-it-per {
+        display: inline-block;
+        margin-top: 0.3rem;
+        padding: 0.1rem 0.6rem;
+        border-radius: 999px;
+        background: $nds-accent-soft;
+        color: $nds-accent;
+        font-size: 0.78rem;
+        font-weight: 600;
+    }
+    .nds-pc-it-intro { margin: 0.5rem 0 0; }
+    .nds-pc-facts {
+        display: grid;
+        grid-template-columns: 9.5rem 1fr;
+        gap: 0.45rem 1.2rem;
+        margin: 0.7rem 0 0;
+        dt { @include nds-p-label; color: $nds-accent; font-size: 0.68rem; padding-top: 0.2rem; line-height: 1.35; }
+        dd { margin: 0; line-height: 1.55; }
+    }
+    @media (max-width: 575px) {
+        .nds-pc-facts { grid-template-columns: 1fr; dd { margin-bottom: 0.4rem; } }
+    }
+    .nds-pc-note {
+        margin: 0.8rem 0;
+        padding: 0.8rem 1rem;
+        border-radius: 8px;
+        background: $nds-accent-soft;
+        color: $nds-primary;
+    }
+    .nds-pc-notes { margin-top: 1rem; }
+    .nds-pc-notes-row {
+        display: flex;
+        gap: 1.2rem;
+        padding: 0.8rem 0;
+        border-top: 1px solid $nds-border;
+    }
+    .nds-pc-notes-k { width: 9.5rem; flex: none; font-weight: 600; color: $nds-primary; }
+    .nds-pc-notes-v { flex: 1; line-height: 1.55; }
+    @media (max-width: 575px) { .nds-pc-notes-row { flex-direction: column; gap: 0.2rem; } }
+}

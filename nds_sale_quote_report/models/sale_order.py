@@ -333,3 +333,145 @@ class SaleOrder(models.Model):
                 if allowed:
                     vals['quotation_document_ids'] = [Command.set(allowed.ids)]
         return super().create(vals_list)
+
+
+# «Qué es: …», «Para qué sirve: …», «Incluye: …»: etiqueta corta seguida de dos puntos
+NDS_FACT = re.compile(r'^\s*([A-ZÁÉÍÓÚÑ¿][^:\n]{1,38}?)\s*:\s+(\S.*)$')
+NDS_SECTION_NUMBER = re.compile(r'^\s*\d+\s*[\.\)\-–]\s*')
+NDS_PERIODS = {
+    'day': ("día", "días", "Diario"),
+    'week': ("semana", "semanas", "Semanal"),
+    'month': ("mes", "meses", "Mensual"),
+    'year': ("año", "años", "Anual"),
+}
+
+
+class SaleOrderChapters(models.Model):
+    """Presentación por capítulos del apartado de servicios (PDF y portal)."""
+    _inherit = 'sale.order'
+
+    def _nds_chapters_mode(self):
+        """Capítulos para presupuestos normales; los pedidos con anticipos o combos
+        siguen con la tabla estándar de Odoo."""
+        self.ensure_one()
+        lines = self._get_order_lines_to_report()
+        if not lines.filtered(lambda l: not l.display_type):
+            return False
+        for line in lines:
+            if line.is_downpayment or getattr(line, 'combo_item_id', False) \
+                    or getattr(line, 'product_type', False) == 'combo':
+                return False
+        return True
+
+    # ------------------------------------------------------------------ periodos
+    def _nds_period(self):
+        """(«al año», «Anual», «cada año») del plan de recurrencia; «cada 3 meses» si el periodo es mayor."""
+        self.ensure_one()
+        plan = 'plan_id' in self and self.plan_id
+        if not plan:
+            return False, False, False
+        unit = NDS_PERIODS.get(plan.billing_period_unit)
+        if not unit:
+            return False, False, False
+        value = plan.billing_period_value or 1
+        if value == 1:
+            return "al %s" % unit[0], unit[2], "cada %s" % unit[0]
+        every = "cada %s %s" % (value, unit[1])
+        return every, every[:1].upper() + every[1:], every
+
+    # ------------------------------------------------------------------ líneas
+    @api.model
+    def _nds_split_facts(self, rows):
+        """Separa el detalle en párrafos sueltos y pares (etiqueta, texto)."""
+        intro, facts = [], []
+        for row in rows:
+            match = NDS_FACT.match(row)
+            if match:
+                facts.append((match.group(1).strip(), match.group(2).strip()))
+            elif facts:
+                # una línea sin etiqueta tras una etiqueta continúa ese mismo punto
+                label, text = facts[-1]
+                facts[-1] = (label, "%s %s" % (text, row.strip()))
+            else:
+                intro.append(row.strip())
+        return intro, facts
+
+    def _nds_note_parts(self, line):
+        text = ' '.join((line.name or '').split())
+        match = NDS_FACT.match(text)
+        if match:
+            return {'label': match.group(1).strip(), 'text': match.group(2).strip()}
+        return {'label': False, 'text': text}
+
+    def _nds_line_item(self, line):
+        title, rows = self._nds_line_parts(line)
+        intro, facts = self._nds_split_facts(rows)
+        recurring = bool(getattr(line, 'recurring_invoice', False)) and bool(self._nds_period()[0])
+        hide = line._nds_hide_hours()
+        qty = line.product_uom_qty
+        uom = line.product_uom
+        unit_like = not uom or uom == self.env.ref('uom.product_uom_unit', raise_if_not_found=False)
+        show_qty = not hide and (qty != 1 or not unit_like)
+        return {
+            'kind': 'line',
+            'line': line,
+            'title': title,
+            'intro': intro,
+            'facts': facts,
+            'amount': line.price_subtotal,
+            'recurring': recurring,
+            'show_qty': show_qty,
+            'qty': qty,
+            'qty_int': float(qty).is_integer(),
+            'uom': False if unit_like else uom.name,
+            'unit_price': line.price_unit,
+            'discount': line.discount,
+        }
+
+    def _nds_chapters(self):
+        """Capítulos del presupuesto: secciones con sus líneas y subtotal, y notas generales.
+
+        Las notas que van detrás de la última línea con producto son generales (forma de pago,
+        qué no incluye…) y salen al final en «A tener en cuenta»."""
+        self.ensure_one()
+        lines = self._get_order_lines_to_report()
+        product_idx = [i for i, l in enumerate(lines) if not l.display_type]
+        last_product = product_idx[-1] if product_idx else -1
+        chapters, general, current = [], [], None
+        for i, line in enumerate(lines):
+            if line.display_type == 'line_section':
+                current = {'title': NDS_SECTION_NUMBER.sub('', line.name or '').strip(),
+                           'items': [], 'subtotal': 0.0, 'recurring': 0.0}
+                chapters.append(current)
+                continue
+            if line.display_type == 'line_note':
+                note = self._nds_note_parts(line)
+                if i > last_product:
+                    general.append(note)
+                else:
+                    if current is None:
+                        current = {'title': False, 'items': [], 'subtotal': 0.0, 'recurring': 0.0}
+                        chapters.append(current)
+                    current['items'].append(dict(note, kind='note'))
+                continue
+            if current is None:
+                current = {'title': False, 'items': [], 'subtotal': 0.0, 'recurring': 0.0}
+                chapters.append(current)
+            item = self._nds_line_item(line)
+            current['items'].append(item)
+            current['subtotal'] += item['amount']
+            if item['recurring']:
+                current['recurring'] += item['amount']
+        chapters = [c for c in chapters if any(it['kind'] == 'line' for it in c['items'])]
+        for number, chapter in enumerate(chapters, start=1):
+            chapter['number'] = "%02d" % number
+            if not chapter['title']:
+                chapter['title'] = "Servicios" if len(chapters) == 1 else "Otros conceptos"
+        recurring = sum(c['recurring'] for c in chapters)
+        return {
+            'chapters': chapters,
+            'notes': general,
+            'recurring': recurring,
+            'one_time': self.amount_untaxed - recurring,
+            'period': self._nds_period(),
+        }

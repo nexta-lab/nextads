@@ -256,4 +256,93 @@
             </td>
         </xpath>
     </template>
+
+    <!-- Servicios por capítulos en el portal (misma estructura que el PDF) -->
+    <template id="sale_order_portal_content_nds_chapters" inherit_id="sale.sale_order_portal_content"
+              name="NextaDS: servicios por capítulos en el portal" priority="121">
+        <xpath expr="//table[@id='sales_order_table']" position="attributes">
+            <attribute name="t-if">not sale_order._nds_chapters_mode()</attribute>
+        </xpath>
+        <xpath expr="//table[@id='sales_order_table']" position="before">
+            <t t-if="sale_order._nds_chapters_mode()">
+                <t t-set="nds_cap" t-value="sale_order._nds_chapters()"/>
+                <t t-set="nds_cur" t-value="sale_order.currency_id"/>
+                <div class="nds-portal nds-pc">
+                    <!-- Resumen -->
+                    <div class="nds-pc-sum">
+                        <div class="nds-pc-label">Resumen de la inversión</div>
+                        <div class="nds-pc-sum-row" t-foreach="nds_cap['chapters']" t-as="ch">
+                            <span class="nds-pc-sum-num" t-out="ch['number']"/>
+                            <span class="nds-pc-sum-title" t-out="ch['title']"/>
+                            <span class="nds-pc-sum-amt" t-out="ch['subtotal']" t-options='{"widget": "monetary", "display_currency": nds_cur}'/>
+                        </div>
+                        <div class="nds-pc-sum-row nds-pc-sum-total">
+                            <span class="nds-pc-sum-num"/>
+                            <span class="nds-pc-sum-title">Total <small>IVA no incluido</small></span>
+                            <span class="nds-pc-sum-amt" t-field="sale_order.amount_untaxed" t-options='{"widget": "monetary", "display_currency": nds_cur}'/>
+                        </div>
+                        <div class="nds-pc-chips" t-if="nds_cap['recurring'] and nds_cap['one_time']">
+                            <span class="nds-pc-chip">Pago único
+                                <b t-out="nds_cap['one_time']" t-options='{"widget": "monetary", "display_currency": nds_cur}'/></span>
+                            <span class="nds-pc-chip nds-pc-chip-rec">Se renueva <t t-out="nds_cap['period'][2]"/>
+                                <b t-out="nds_cap['recurring']" t-options='{"widget": "monetary", "display_currency": nds_cur}'/></span>
+                        </div>
+                    </div>
+
+                    <!-- Capítulos -->
+                    <div class="nds-pc-ch" t-foreach="nds_cap['chapters']" t-as="ch">
+                        <div class="nds-pc-ch-head">
+                            <span class="nds-pc-ch-num" t-out="ch['number']"/>
+                            <h3 class="nds-pc-ch-title" t-out="ch['title']"/>
+                            <span class="nds-pc-ch-sub">
+                                <span class="nds-pc-label">Subtotal</span>
+                                <b t-out="ch['subtotal']" t-options='{"widget": "monetary", "display_currency": nds_cur}'/>
+                            </span>
+                        </div>
+                        <t t-foreach="ch['items']" t-as="it">
+                            <div class="nds-pc-note" t-if="it['kind'] == 'note'">
+                                <b t-if="it['label']"><t t-out="it['label']"/>: </b><t t-out="it['text']"/>
+                            </div>
+                            <div class="nds-pc-it" t-if="it['kind'] == 'line'">
+                                <div class="nds-pc-it-top">
+                                    <div class="nds-pc-it-name">
+                                        <div class="nds-pc-it-title" t-out="it['title']"/>
+                                        <div class="nds-pc-it-cap" t-if="it['show_qty'] or it['discount']">
+                                            <t t-if="it['show_qty']">
+                                                <span t-out="it['qty']" t-options='{"widget": "float", "precision": 0 if it["qty_int"] else 2}'/>
+                                                <t t-if="it['uom']"> <t t-out="it['uom']"/></t> ×
+                                                <span t-out="it['unit_price']" t-options='{"widget": "monetary", "display_currency": nds_cur}'/>
+                                            </t>
+                                            <t t-if="it['discount']"><t t-if="it['show_qty']"> · </t>descuento
+                                                <span t-out="it['discount']" t-options='{"widget": "float", "precision": 0}'/> %</t>
+                                        </div>
+                                    </div>
+                                    <div class="nds-pc-it-price">
+                                        <b t-out="it['amount']" t-options='{"widget": "monetary", "display_currency": nds_cur}'/>
+                                        <span class="nds-pc-it-per" t-if="it['recurring']" t-out="nds_cap['period'][0]"/>
+                                    </div>
+                                </div>
+                                <p class="nds-pc-it-intro" t-foreach="it['intro']" t-as="nds_par" t-out="nds_par"/>
+                                <dl class="nds-pc-facts" t-if="it['facts']">
+                                    <t t-foreach="it['facts']" t-as="fact">
+                                        <dt t-out="fact[0]"/>
+                                        <dd t-out="fact[1]"/>
+                                    </t>
+                                </dl>
+                            </div>
+                        </t>
+                    </div>
+
+                    <!-- Notas generales -->
+                    <div class="nds-pc-notes" t-if="nds_cap['notes']">
+                        <div class="nds-pc-label">A tener en cuenta</div>
+                        <div class="nds-pc-notes-row" t-foreach="nds_cap['notes']" t-as="note">
+                            <span class="nds-pc-notes-k" t-out="note['label'] or ''"/>
+                            <span class="nds-pc-notes-v" t-out="note['text']"/>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </template>
 </odoo>

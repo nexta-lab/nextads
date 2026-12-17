@@ -404,4 +404,150 @@ $nds-gutter: 7mm;         // 11 + 7 = 18 mm de margen lateral, como el resto del
     }
     table[name="table_optional_products"] td { border-color: $nds-border !important; font-size: 8.4pt; }
     #payment_mode_note, #fiscal_position_remark { font-size: 7.8pt; }
+
+    // ------------------------------------------------------------ servicios por capítulos
+    .nds-cap {
+        color: $nds-body;
+        tr.nds-keep { page-break-inside: avoid; }
+        table { width: 100%; border-collapse: separate; border-spacing: 0; }
+        table.nds-sum, table.nds-ch, table.nds-notes,
+        table.nds-sum-rows, table.nds-ch-head, table.nds-it, table.nds-it-facts, table.nds-note {
+            @include nds-no-borders;
+            td { border: 0 !important; background: transparent; }
+        }
+        > table > tbody > tr > td { padding: 0 !important; }
+
+        // Resumen
+        table.nds-sum { margin: 1mm 0 9mm 0; }
+        table.nds-sum > tbody > tr > td {
+            background-color: $nds-surface !important;
+            border-radius: 3mm;
+            padding: 5mm 6mm 5mm 6mm !important;
+        }
+        .nds-sum-head { margin-bottom: 2.5mm; }
+        .nds-sum-head .nds-label { @include nds-label; color: $nds-accent; }
+        table.nds-sum-rows td { padding: 2.1mm 0 !important; vertical-align: baseline; border-bottom: 1px solid $nds-border !important; }
+        td.nds-sum-num {
+            width: 10mm;
+            font-family: $nds-serif;
+            font-weight: 600;
+            font-size: 9.6pt;
+            color: $nds-accent;
+        }
+        td.nds-sum-title { font-size: 9.4pt; color: $nds-primary; }
+        td.nds-sum-amt { width: 34mm; text-align: right; font-size: 9.4pt; color: $nds-primary; white-space: nowrap; }
+        tr.nds-sum-total td {
+            border-bottom: 0 !important;
+            border-top: 1.5px solid $nds-primary !important;
+            padding-top: 3mm !important;
+        }
+        tr.nds-sum-total td.nds-sum-title { font-weight: 600; }
+        tr.nds-sum-total td.nds-sum-amt { font-family: $nds-serif; font-weight: 600; font-size: 13pt; }
+        .nds-sum-small { @include nds-label; margin-left: 2mm; font-size: 6.2pt; }
+        .nds-sum-split { margin-top: 3.2mm; }
+        .nds-sum-chip {
+            display: inline-block;
+            margin-right: 2.5mm;
+            padding: 1.6mm 3.2mm;
+            border-radius: 5mm;
+            background-color: #FFFFFF;
+            border: 1px solid $nds-border;
+            font-size: 7.8pt;
+            color: $nds-muted;
+            b { color: $nds-primary; font-weight: 600; margin-left: 1.5mm; }
+        }
+        .nds-sum-chip-rec { border-color: $nds-accent; b { color: $nds-accent; } }
+
+        // Capítulos
+        table.nds-ch { margin-bottom: 4mm; }
+        table.nds-ch-head { margin: 4mm 0 0 0; }
+        table.nds-ch-head td {
+            vertical-align: bottom;
+            padding: 0 0 2.6mm 0 !important;
+            border-bottom: 1.5px solid $nds-accent !important;
+        }
+        td.nds-ch-num {
+            width: 13mm;
+            font-family: $nds-serif;
+            font-weight: 600;
+            font-size: 19pt;
+            line-height: 1;
+            color: $nds-accent;
+        }
+        td.nds-ch-title {
+            font-family: $nds-serif;
+            font-weight: 600;
+            font-size: 13.5pt;
+            line-height: 1.2;
+            color: $nds-primary;
+        }
+        td.nds-ch-sub { width: 40mm; text-align: right; white-space: nowrap; }
+        td.nds-ch-sub .nds-label { @include nds-label; display: block; margin-bottom: 0.8mm; }
+        .nds-ch-sub-amt { font-size: 10.6pt; font-weight: 600; color: $nds-primary; }
+
+        // Concepto
+        table.nds-it > tbody > tr > td, table.nds-it > tr > td {
+            padding: 4.2mm 0 4.2mm 0 !important;
+            border-bottom: 1px solid $nds-border !important;
+            vertical-align: top;
+        }
+        td.nds-it-main { padding-right: 8mm !important; }
+        .nds-it-title {
+            font-family: $nds-serif;
+            font-weight: 600;
+            font-size: 11.2pt;
+            line-height: 1.3;
+            color: $nds-primary;
+        }
+        .nds-it-cap { margin-top: 0.8mm; font-size: 7.8pt; color: $nds-muted; }
+        p.nds-it-intro { margin: 2mm 0 0 0; font-size: 8.8pt; line-height: 1.5; }
+        table.nds-it-facts { margin-top: 2.4mm; }
+        table.nds-it-facts td { padding: 1.3mm 0 !important; vertical-align: top; }
+        td.nds-it-k {
+            @include nds-label;
+            width: 30mm;
+            padding-right: 4mm !important;
+            padding-top: 1.9mm !important;
+            font-size: 6.4pt;
+            line-height: 1.35;
+            color: $nds-accent;
+        }
+        td.nds-it-v { font-size: 8.8pt; line-height: 1.5; color: $nds-body; }
+        td.nds-it-price { width: 34mm; text-align: right; white-space: nowrap; }
+        .nds-it-amt { font-size: 11pt; font-weight: 600; color: $nds-primary; }
+        .nds-it-per {
+            display: inline-block;
+            margin-top: 1.4mm;
+            padding: 0.6mm 2.4mm;
+            border-radius: 3mm;
+            background-color: $nds-accent-soft;
+            color: $nds-accent;
+            font-size: 7pt;
+            font-weight: 600;
+        }
+        .nds-it-note {
+            margin: 3mm 0;
+            padding: 3mm 4mm;
+            border-radius: 2mm;
+            background-color: $nds-accent-soft;
+            color: $nds-primary;
+            font-size: 8.4pt;
+            line-height: 1.45;
+            b { font-weight: 600; }
+        }
+
+        // Notas generales
+        table.nds-notes { margin: 6mm 0 2mm 0; }
+        .nds-notes-head { margin-bottom: 2.5mm; }
+        .nds-notes-head .nds-label { @include nds-label; color: $nds-accent; }
+        table.nds-note td { padding: 3mm 0 !important; border-top: 1px solid $nds-border !important; vertical-align: top; }
+        td.nds-note-k {
+            width: 34mm;
+            padding-right: 4mm !important;
+            font-weight: 600;
+            font-size: 8.6pt;
+            color: $nds-primary;
+        }
+        td.nds-note-v { font-size: 8.8pt; line-height: 1.5; }
+    }
 }

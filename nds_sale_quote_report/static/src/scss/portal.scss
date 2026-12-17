@@ -263,7 +263,9 @@ $nds-serif: 'NDS Serif', Georgia, serif;
     #terms {
         h4 { font-family: $nds-serif; font-weight: 600; color: $nds-primary; }
         em { font-style: normal; }
-        p strong, p b { display: block; margin-top: 0.9rem; color: $nds-primary; letter-spacing: 0.08em; }
+        h1, h2, h3 { font-family: $nds-sans; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; color: $nds-primary; margin: 1.4rem 0 0.6rem; }
+        p strong, p b { color: $nds-primary; font-weight: 600; }
+        p.nds-terms-h strong, p.nds-terms-h b { display: block; margin-top: 0.9rem; letter-spacing: 0.08em; }
     }
 }
 

@@ -275,14 +275,22 @@ class SaleOrder(models.Model):
         products = self.order_line.filtered(lambda l: not l.display_type).product_id.product_tmpl_id
         return not any(products.mapped('nds_proposal_text'))
 
-    def _nds_note_groups(self):
-        """Condiciones en bloques (título de cláusula + su texto) para que no se separen al paginar."""
+    def _nds_terms_html(self):
+        """Condiciones con los títulos de cláusula marcados (p.nds-terms-h) para el PDF y el portal."""
         self.ensure_one()
         from markupsafe import Markup
         html = str(self.note or '')
         html = re.sub(r'<p[^>]*>\s*(?:<br\s*/?>\s*)*</p>', '', html)  # párrafos vacíos: huecos al paginar
         html = NDS_TERMS_P.sub(nds_mark_heading, html)
-        parts = re.split(r'(?=<p[^>]*nds-terms-h)', html)
+        # wkhtmltopdf se come el espacio normal justo antes de una negrita o un subrayado
+        html = re.sub(r' (<(?:strong|b|u|em|i)[\s>])', '\u00a0\\1', html)
+        return Markup(html)
+
+    def _nds_note_groups(self):
+        """Condiciones en bloques (título de cláusula + su texto) para que no se separen al paginar."""
+        self.ensure_one()
+        from markupsafe import Markup
+        parts = re.split(r'(?=<p[^>]*nds-terms-h)', str(self._nds_terms_html()))
         return [Markup(part) for part in parts if part.strip()]
 
     def _nds_portal_branded(self):
@@ -449,7 +457,8 @@ class SaleOrderChapters(models.Model):
             'show_qty': show_qty,
             'qty': qty,
             'qty_int': float(qty).is_integer(),
-            'uom': False if unit_like else uom.name,
+            # en una línea recurrente la unidad suele ser el periodo («mes»): ya lo dice la etiqueta «al año»
+            'uom': False if (unit_like or recurring) else uom.name,
             'unit_price': line.price_unit,
             'discount': line.discount,
         }

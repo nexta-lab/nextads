@@ -258,6 +258,16 @@
     </template>
 
     <!-- Servicios por capítulos en el portal (misma estructura que el PDF) -->
+    <!-- Condiciones en el portal de marca: títulos de cláusula marcados; la negrita dentro de una frase, en línea -->
+    <template id="sale_order_portal_content_nds_terms" inherit_id="sale.sale_order_portal_content" priority="122">
+        <xpath expr="//section[@id='terms']/em[@t-field='sale_order.note']" position="attributes">
+            <attribute name="t-if">not sale_order._nds_portal_branded()</attribute>
+        </xpath>
+        <xpath expr="//section[@id='terms']/em[@t-field='sale_order.note']" position="after">
+            <div t-else="" class="nds-terms-portal" t-out="sale_order._nds_terms_html()"/>
+        </xpath>
+    </template>
+
     <template id="sale_order_portal_content_nds_chapters" inherit_id="sale.sale_order_portal_content"
               name="NextaDS: servicios por capítulos en el portal" priority="121">
         <xpath expr="//table[@id='sales_order_table']" position="attributes">

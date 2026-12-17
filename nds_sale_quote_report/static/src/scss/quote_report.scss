@@ -97,6 +97,9 @@ $nds-gutter: 7mm;         // 11 + 7 = 18 mm de margen lateral, como el resto del
 
 // ---------------------------------------------------------------- cuerpo
 .article.o_nds_quote {
+    // medidas de letra sin redondear: si no, wkhtmltopdf coloca cada tramo de texto (negrita, subrayado)
+    // con un desfase y se come el espacio de antes («parte deNextaDS»)
+    text-rendering: geometricPrecision;
     padding: 0 $nds-gutter;
     font-family: $nds-sans;
     font-size: 8.8pt;
@@ -527,6 +530,7 @@ $nds-gutter: 7mm;         // 11 + 7 = 18 mm de margen lateral, como el resto del
             font-size: 7pt;
             font-weight: 600;
         }
+        .nds-it-note-txt { padding-left: 0.3em; }
         .nds-it-note {
             margin: 0;
             border-top: 3mm solid #FFFFFF;

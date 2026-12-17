@@ -199,7 +199,7 @@
                                 </table>
                                 <!-- Nota dentro del capítulo -->
                                 <div class="nds-it-note" t-if="it['kind'] == 'note'">
-                                    <b t-if="it['label']"><t t-out="it['label']"/>: </b><t t-out="it['text']"/>
+                                    <b t-if="it['label']"><t t-out="it['label']"/>:</b><span t-att-class="'nds-it-note-txt' if it['label'] else None" t-out="it['text']"/>
                                 </div>
                                 <!-- Concepto -->
                                 <table t-if="it['kind'] == 'line'" t-att-class="'nds-it nds-it-first' if it_first else 'nds-it'">

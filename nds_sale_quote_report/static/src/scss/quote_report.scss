@@ -76,14 +76,14 @@ $nds-gutter: 7mm;         // 11 + 7 = 18 mm de margen lateral, como el resto del
         text-align: center;
         p { margin: 0; }
     }
+    // Pie en blanco (ahorro de tinta): línea fina, logotipo en color y web
     .nds-band {
-        margin: 0 (-$nds-page-margin);
+        margin: 0 $nds-gutter;
         height: 15mm;
-        padding: 0 ($nds-page-margin + $nds-gutter);
-        background-color: $nds-accent;
+        border-top: 1px solid $nds-border;
         overflow: hidden;
     }
-    .nds-band-logo { height: 6.2mm; width: auto; display: block; margin-top: 4.4mm; }
+    .nds-band-logo { height: 5.6mm; width: auto; display: block; margin-top: 4.7mm; }
     .nds-band-page {
         float: right;
         line-height: 15mm;
@@ -91,7 +91,7 @@ $nds-gutter: 7mm;         // 11 + 7 = 18 mm de margen lateral, como el resto del
         font-size: 7.2pt;
         letter-spacing: 0.14em;
         text-transform: uppercase;
-        color: #FFFFFF;
+        color: $nds-muted;
     }
 }
 
@@ -137,7 +137,7 @@ $nds-gutter: 7mm;         // 11 + 7 = 18 mm de margen lateral, como el resto del
         @include nds-no-borders;
         border-collapse: separate;
         width: 100%;
-        background-color: $nds-surface;
+        border: 1px solid $nds-border !important;
         border-radius: 3mm;
         margin-bottom: 7mm;
         td { padding: 4mm 4mm; vertical-align: top; background: transparent !important; }
@@ -224,7 +224,8 @@ $nds-gutter: 7mm;         // 11 + 7 = 18 mm de margen lateral, como el resto del
         }
         tr.o_line_note td {
             font-style: normal;
-            background-color: $nds-accent-soft !important;
+            background-color: transparent !important;
+            border-left: 2px solid $nds-accent !important;
             color: $nds-primary;
             font-size: 8.2pt;
             padding: 3mm 4mm !important;
@@ -288,7 +289,8 @@ $nds-gutter: 7mm;         // 11 + 7 = 18 mm de margen lateral, como el resto del
         td.nds-prop-gap { width: 7mm; }
         td.nds-prop-side {
             width: 55mm;
-            background-color: $nds-surface !important;
+            background-color: transparent !important;
+            border: 1px solid $nds-border !important;
             border-top: 3px solid $nds-accent !important;
             border-radius: 3mm;
             padding: 6mm 5.5mm 6mm 5.5mm !important;
@@ -423,7 +425,7 @@ $nds-gutter: 7mm;         // 11 + 7 = 18 mm de margen lateral, como el resto del
         // Resumen
         table.nds-sum { margin: 1mm 0 9mm 0; }
         table.nds-sum > tbody > tr > td {
-            background-color: $nds-surface !important;
+            border: 1px solid $nds-border !important;
             border-radius: 3mm;
             padding: 5mm 6mm 5mm 6mm !important;
         }
@@ -522,18 +524,15 @@ $nds-gutter: 7mm;         // 11 + 7 = 18 mm de margen lateral, como el resto del
             margin-top: 1.4mm;
             padding: 0.6mm 2.4mm;
             border-radius: 3mm;
-            background-color: $nds-accent-soft;
+            border: 1px solid $nds-accent;
             color: $nds-accent;
             font-size: 7pt;
             font-weight: 600;
         }
         .nds-it-note {
-            margin: 0;
-            border-top: 3mm solid #FFFFFF;
-            border-bottom: 3mm solid #FFFFFF;
-            padding: 3mm 4mm;
-            border-radius: 2mm;
-            background-color: $nds-accent-soft;
+            margin: 3mm 0;
+            padding: 1mm 0 1mm 4mm;
+            border-left: 2px solid $nds-accent;
             color: $nds-primary;
             font-size: 8.4pt;
             line-height: 1.45;

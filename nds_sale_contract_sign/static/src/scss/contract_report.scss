@@ -108,10 +108,10 @@ $c-serif: 'NDS Serif', Georgia, serif;
     table.nds-c-kv {
         width: 100%;
         border-collapse: separate;
-        background-color: $c-surface;
+        // en blanco para imprimir con poca tinta: solo borde fino
+        border: 1px solid $c-border !important;
         border-radius: 2.5mm;
         margin: 0 0 4mm 0;
-        border: 0 !important;
         td {
             border: 0 !important;
             padding: 2mm 4mm !important;
